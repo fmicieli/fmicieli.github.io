@@ -352,6 +352,7 @@ export function CaseStudyBlocks({
                 subheading={block.subheading}
                 url={block.url}
                 screens={block.screens}
+                perPage={block.perPage}
               />
             )}
             {block.type === "wireframe-filmstrip" && (
@@ -361,6 +362,7 @@ export function CaseStudyBlocks({
                 screens={block.screens}
                 cardWidth={block.cardWidth}
                 fill={block.cardFill}
+                singleRow={block.singleRow}
               />
             )}
             {block.type === "design-system" && (
@@ -426,6 +428,7 @@ export function CaseStudyBlocks({
                 subheading={block.subheading}
                 intro={block.intro}
                 cards={block.cards}
+                twoColumns={block.twoColumns}
               />
             )}
             {block.type === "reviews" && (

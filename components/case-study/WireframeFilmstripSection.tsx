@@ -36,12 +36,20 @@ function WireframeCard({
   i,
   cardWidth,
   fill,
+  fixedWidth,
+  instant,
   onOpen,
 }: {
   screen: WireframeScreen;
   i: number;
   cardWidth: number;
   fill?: boolean;
+  /** Plain `cardWidth` px, no percentage cap: used by the single-row filmstrip,
+   * whose container is either wide enough or scrolls by itself. */
+  fixedWidth?: boolean;
+  /** No fade-in: for cards that slide past in the marquee, which would
+   * otherwise start invisible until they enter the viewport. */
+  instant?: boolean;
   /** Only real screens (not the "placeholder" ImagePlaceholder ones) are
    * clickable — omitted for a placeholder, since there's nothing to view
    * in detail yet. */
@@ -73,9 +81,9 @@ function WireframeCard({
   return (
     <motion.div
       className={fill ? "flex w-full flex-col items-center" : "flex shrink-0 flex-col items-center"}
-      style={fill ? undefined : { width: responsiveWidth }}
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      style={fill ? undefined : { width: fixedWidth ? cardWidth : responsiveWidth }}
+      initial={instant ? false : { opacity: 0, y: 12 }}
+      whileInView={instant ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: false, margin: "-40px" }}
       transition={{ duration: 0.4, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
     >
@@ -128,12 +136,16 @@ export function WireframeFilmstripSection({
   // reuses those exact same column widths (matching row one, not growing
   // to fill its own leftover space the way a wrapped flex line would).
   fill = false,
+  // Everything on one line. When the screens don't fit the container, the row
+  // slides by itself, endlessly, instead of wrapping onto a second line.
+  singleRow = false,
 }: {
   heading: string;
   subheading: string;
   screens: WireframeScreen[];
   cardWidth?: number;
   fill?: boolean;
+  singleRow?: boolean;
 }) {
   // Index into `screens`, or null when no popup is open — clicking a card
   // (see WireframeCard's onOpen) opens it full-size in a Modal so it can be
@@ -141,10 +153,71 @@ export function WireframeFilmstripSection({
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const openScreen = openIndex !== null ? screens[openIndex] : null;
 
+  // Single-row mode: measure the container to decide between a static centered
+  // row (they fit) and the endless marquee (they don't).
+  const GAP = 21;
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [containerWidth, setContainerWidth] = useState<number | null>(null);
+  useEffect(() => {
+    const el = rowRef.current;
+    if (!singleRow || !el) return;
+    const update = () => setContainerWidth(el.clientWidth);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [singleRow]);
+  const neededWidth = screens.length * cardWidth + (screens.length - 1) * GAP;
+  const marquee = singleRow && containerWidth !== null && containerWidth < neededWidth;
+
   return (
     <div className="flex h-full flex-1 flex-col">
       <SectionHeading heading={heading} subheading={subheading} />
       <div className="mt-title-to-content flex flex-1 flex-col justify-center">
+        {singleRow ? (
+          <div ref={rowRef} className="w-full">
+            {marquee ? (
+              <div
+                className="filmstrip-marquee overflow-hidden pt-1 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
+                data-paused={openIndex !== null}
+              >
+                <div
+                  className="filmstrip-marquee-track flex w-max"
+                  style={{ ["--filmstrip-marquee-duration" as string]: `${screens.length * 5}s` }}
+                >
+                  {[0, 1].map((copy) => (
+                    <div key={copy} className="flex shrink-0 gap-x-[21px] pr-[21px]" inert={copy === 1}>
+                      {screens.map((screen, i) => (
+                        <WireframeCard
+                          key={screen.caption}
+                          screen={screen}
+                          i={i}
+                          cardWidth={cardWidth}
+                          fixedWidth
+                          instant
+                          onOpen={() => setOpenIndex(i)}
+                        />
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="flex flex-nowrap justify-center gap-x-[21px] pt-1">
+                {screens.map((screen, i) => (
+                  <WireframeCard
+                    key={screen.caption}
+                    screen={screen}
+                    i={i}
+                    cardWidth={cardWidth}
+                    fixedWidth
+                    onOpen={() => setOpenIndex(i)}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        ) : (
         <div
           className={fill ? "gap-x-[21px] gap-y-6 pt-1" : "flex flex-wrap justify-center gap-x-[21px] gap-y-6 pt-1"}
           style={
@@ -171,6 +244,7 @@ export function WireframeFilmstripSection({
             />
           ))}
         </div>
+        )}
       </div>
 
       {openScreen && !("placeholder" in openScreen.image) && (

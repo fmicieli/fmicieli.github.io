@@ -25,18 +25,21 @@ export function BulletCardsSection({
   subheading,
   intro,
   cards,
+  twoColumns,
 }: {
   heading: string;
   subheading?: string;
   intro?: string;
   cards: { label: string; body?: string; bullets?: string[]; attribution?: string }[];
+  /** Cap the grid at two columns (wider cards when there are only two). */
+  twoColumns?: boolean;
 }) {
   return (
     <div className="flex h-full flex-1 flex-col">
       <SectionHeading heading={heading} subheading={subheading} />
       <div className="mt-title-to-content flex flex-1 flex-col justify-center gap-6">
         {intro && <p className="max-w-[72ch] text-body leading-relaxed text-text-secondary">{intro}</p>}
-        <div className={`grid gap-6 ${cards.length > 1 ? "sm:grid-cols-2 lg:grid-cols-3" : ""}`}>
+        <div className={`grid gap-6 ${cards.length > 1 ? (twoColumns ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3") : ""}`}>
           {cards.map((card, i) => (
             <motion.div
               key={card.label}

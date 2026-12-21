@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import type { BrowserScreen } from "@/data/projects";
 import { SectionHeading } from "@/components/case-study/SectionHeading";
 import { Modal } from "@/components/Modal";
@@ -24,6 +24,10 @@ import { Modal } from "@/components/Modal";
  * column a subgrid spanning both: screenshots with slightly different aspect
  * ratios end up with different window heights, yet every caption still starts
  * on the same line.
+ *
+ * With `perPage` the windows are shown a page at a time (bigger windows), with
+ * arrows and dots to move between pages; within a page the windows slide in one
+ * after the other.
  */
 /** Ratio of the tallest admin screenshot (1800x1137): all windows use it. */
 const SCREENSHOT_ASPECT = "1800 / 1137";
@@ -54,53 +58,120 @@ function BrowserWindow({ url, image }: { url: string; image: BrowserScreen["imag
   );
 }
 
+function PagerButton({ direction, disabled, onClick }: { direction: "prev" | "next"; disabled: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={direction === "prev" ? "Previous screens" : "Next screens"}
+      className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface text-text-secondary transition-[opacity,color] hover:text-text-primary disabled:cursor-default disabled:opacity-30 disabled:hover:text-text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+    >
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <path d={direction === "prev" ? "M9 2 4 7l5 5" : "M5 2l5 5-5 5"} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </button>
+  );
+}
+
+// Written out in full so Tailwind sees the class names.
+const COLUMNS: Record<number, string> = { 1: "sm:grid-cols-1", 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "sm:grid-cols-4" };
+
 export function BrowserMockupSection({
   heading,
   subheading,
   url,
   screens,
+  perPage,
 }: {
   heading: string;
   subheading: string;
   /** Default text for every window's address pill (a screen can set its own). */
   url: string;
   screens: BrowserScreen[];
+  /** Windows per page; omit to show all at once. */
+  perPage?: number;
 }) {
   // Index into `screens`, or null when no popup is open — clicking a window
   // opens its screenshot full-size in a Modal (same behavior as the filmstrip),
   // since at a third of the page width the UI text is too small to read.
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const openScreen = openIndex !== null ? screens[openIndex] : null;
-  // One column per window up to four (3 for the admin trio, 4 for the store flow).
-  // Written out in full so Tailwind sees the class names.
-  const columns = screens.length >= 4 ? "sm:grid-cols-4" : "sm:grid-cols-3";
+
+  const pageSize = Math.min(Math.max(perPage ?? screens.length, 1), 4);
+  const pageCount = Math.ceil(screens.length / pageSize);
+  const paged = pageCount > 1;
+  const [page, setPage] = useState(0);
+  // +1 when moving forward, -1 back: windows enter from, and leave toward, that side.
+  const [direction, setDirection] = useState(1);
+  const goTo = (next: number) => {
+    const clamped = Math.min(Math.max(next, 0), pageCount - 1);
+    if (clamped === page) return;
+    setDirection(clamped > page ? 1 : -1);
+    setPage(clamped);
+  };
+  const first = page * pageSize;
+  const visible = screens.slice(first, first + pageSize);
 
   return (
     <div className="flex h-full flex-1 flex-col">
       <SectionHeading heading={heading} subheading={subheading} />
       <div className="mt-title-to-content flex flex-1 flex-col justify-center">
-        <div className={`grid grid-cols-1 gap-x-[21px] gap-y-6 pt-1 ${columns} sm:grid-rows-[auto_auto] sm:gap-y-0`}>
-          {screens.map((screen, i) => (
-            <motion.div
-              key={screen.caption}
-              className="grid min-w-0 grid-rows-[auto_auto] gap-y-[15px] sm:row-span-2 sm:grid-rows-subgrid"
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, margin: "-40px" }}
-              transition={{ duration: 0.4, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <button
-                type="button"
-                onClick={() => setOpenIndex(i)}
-                aria-label={`View ${screen.caption} in detail`}
-                className="block h-fit w-full min-w-0 self-start text-left transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+        <AnimatePresence mode="wait" initial={false} custom={direction}>
+          <motion.div
+            key={page}
+            custom={direction}
+            className={`grid grid-cols-1 gap-x-[21px] gap-y-6 pt-1 ${COLUMNS[Math.min(visible.length, 4)]} sm:grid-rows-[auto_auto] sm:gap-y-0`}
+            // A last page with fewer windows than the others: keep each window the
+            // same width as on a full page, and center the group.
+            style={
+              visible.length < pageSize
+                ? { width: `calc((100% - ${(pageSize - 1) * 21}px) / ${pageSize} * ${visible.length} + ${(visible.length - 1) * 21}px)`, marginInline: "auto" }
+                : undefined
+            }
+            exit={{ opacity: 0, x: -direction * 24, transition: { duration: 0.18 } }}
+          >
+            {visible.map((screen, i) => (
+              <motion.div
+                key={screen.caption}
+                className="grid min-w-0 grid-rows-[auto_auto] gap-y-[15px] sm:row-span-2 sm:grid-rows-subgrid"
+                initial={paged ? { opacity: 0, x: direction * 40 } : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, x: 0, y: 0 }}
+                viewport={{ once: false, margin: "-40px" }}
+                transition={{ duration: 0.45, delay: paged ? 0.05 + i * 0.22 : i * 0.05, ease: [0.22, 1, 0.36, 1] }}
               >
-                <BrowserWindow url={screen.url ?? url} image={screen.image} />
-              </button>
-              <p className="text-center text-[15px] leading-5 text-text-secondary">{screen.caption}</p>
-            </motion.div>
-          ))}
-        </div>
+                <button
+                  type="button"
+                  onClick={() => setOpenIndex(first + i)}
+                  aria-label={`View ${screen.caption} in detail`}
+                  className="block h-fit w-full min-w-0 self-start text-left transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+                >
+                  <BrowserWindow url={screen.url ?? url} image={screen.image} />
+                </button>
+                <p className="text-center text-[15px] leading-5 text-text-secondary">{screen.caption}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
+
+        {paged && (
+          <div className="mt-6 flex items-center justify-center gap-4">
+            <PagerButton direction="prev" disabled={page === 0} onClick={() => goTo(page - 1)} />
+            <div className="flex items-center gap-2" role="group" aria-label="Screens">
+              {Array.from({ length: pageCount }, (_, p) => (
+                <button
+                  key={p}
+                  type="button"
+                  onClick={() => goTo(p)}
+                  aria-label={pageSize === 1 || p * pageSize + 1 === Math.min((p + 1) * pageSize, screens.length) ? `Screen ${p * pageSize + 1}` : `Screens ${p * pageSize + 1} to ${Math.min((p + 1) * pageSize, screens.length)}`}
+                  aria-current={p === page}
+                  className={`h-2 rounded-full transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 ${p === page ? "w-6 bg-accent" : "w-2 bg-white/25 hover:bg-white/40"}`}
+                />
+              ))}
+            </div>
+            <PagerButton direction="next" disabled={page === pageCount - 1} onClick={() => goTo(page + 1)} />
+          </div>
+        )}
       </div>
 
       {openScreen && (

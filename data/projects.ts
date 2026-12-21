@@ -305,6 +305,9 @@ export type CaseStudyBlock =
       /** Text in the window's address pill, e.g. "chacha-tienda.../admin". */
       url: string;
       screens: BrowserScreen[];
+      /** Show this many windows at a time, with arrows to page through the rest
+       * (bigger windows). Omit to show every window at once. */
+      perPage?: number;
     }
   | {
       type: "wireframe-filmstrip";
@@ -319,6 +322,9 @@ export type CaseStudyBlock =
        * container width; a shorter last row matches the row above's
        * column width instead of growing to fill its own leftover space. */
       cardFill?: boolean;
+      /** Keep every screen on a single line. If they don't fit the container's
+       * width, the row scrolls by itself, endlessly (see WireframeFilmstripSection). */
+      singleRow?: boolean;
     }
   | {
       type: "design-system";
@@ -412,6 +418,9 @@ export type CaseStudyBlock =
       subheading?: string;
       intro?: string;
       cards: { label: string; body?: string; bullets?: string[]; attribution?: string }[];
+      /** Fix the grid at two columns on large screens, so two cards fill the row
+       * instead of leaving a third column empty. */
+      twoColumns?: boolean;
     }
   | {
       type: "reviews";
@@ -591,6 +600,7 @@ export const projects: Project[] = [
         heading: "02 · Key decision",
         subheading: "Checkout happens in one step: the buyer picks products and the order goes out already assembled over WhatsApp, with the order number, the items, the buyer's name, the delivery and the payment method. The cart and the buyer's details share a single screen, with no “Continue” button. Each store works in a single mode, WhatsApp or online payment, with no mixed carts: mixing them adds decisions for the buyer and edge cases in orders. This first version only closes over WhatsApp, and payment and delivery are agreed in the chat.",
         url: "chacha-tienda.../",
+        perPage: 2,
         screens: [
           { caption: "Home", url: "chacha-tienda.../", image: { src: "/projects/chacha/desk-01-home.jpg", alt: "Chacha store home on desktop, with the banner and the featured accessories" } },
           { caption: "Product page", url: "chacha-tienda.../producto", image: { src: "/projects/chacha/desk-02-producto.jpg", alt: "Product page with the photo, the price, the quantity selector and the Add to cart button" } },
@@ -601,6 +611,7 @@ export const projects: Project[] = [
       {
         type: "bullet-cards",
         heading: "03 · Two users",
+        twoColumns: true,
         cards: [
           {
             label: "Buyer (the store)",
@@ -625,6 +636,7 @@ export const projects: Project[] = [
         heading: "04 · Admin panel",
         subheading: "The admin lives at /admin, on the same site as the store, and only the business's Google account can sign in: there are no passwords to build or maintain. It has two tabs, Orders and Products. Each order arrives as pending and reserves its stock for 24 hours. The owner confirms or cancels it, with an undo, and can open a WhatsApp chat with the buyer from the order. Products are loaded with photos, variants and stock; the photos are resized in the browser and saved in the business's Drive, and all the data lives in the business's own Google Sheet.",
         url: "chacha-tienda.../admin",
+        perPage: 2,
         screens: [
           { caption: "Orders, sorted by status (sample data)", image: { src: "/projects/chacha/admin-02.jpg", alt: "Admin panel: the orders list with sample orders, with tabs by status" } },
           { caption: "Products, with stock and visibility", image: { src: "/projects/chacha/admin-03.jpg", alt: "Admin panel: the product list with stock and store visibility" } },
@@ -656,6 +668,7 @@ export const projects: Project[] = [
         heading: "06 · Responsive",
         subheading: "The sections above show the desktop version to explain what was built. Both the store and the admin also adapt to the phone: the layout moves to a single column, the menu collapses, and the cart and the buyer's details still share one screen. The admin works from the phone too, so the owner can manage orders, products and stock without a computer, and the order message is built to be read in WhatsApp.",
         cardWidth: 150,
+        singleRow: true,
         screens: [
           { caption: "Home", image: { src: "/projects/chacha/tienda-01-home.jpg", alt: "Chacha store home on mobile, with the banner and the featured accessories" } },
           { caption: "Product page", image: { src: "/projects/chacha/tienda-02-producto.jpg", alt: "Product page on mobile with the price, quantity selector and the Add to cart button" } },

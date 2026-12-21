@@ -250,3 +250,29 @@ h1, h2, h3, h4 {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Single-row phone filmstrip that doesn't fit its container: the row is
+   rendered twice back to back (each copy ends with the same trailing gap) and
+   slides left by exactly one copy, so the loop is seamless. Paused on hover
+   and while a screen is open; with reduced motion it is a plain, swipeable
+   row instead. */
+@keyframes filmstrip-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.filmstrip-marquee-track {
+  animation: filmstrip-marquee var(--filmstrip-marquee-duration, 30s) linear infinite;
+}
+.filmstrip-marquee:hover .filmstrip-marquee-track,
+.filmstrip-marquee[data-paused="true"] .filmstrip-marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .filmstrip-marquee {
+    overflow-x: auto;
+  }
+  .filmstrip-marquee-track {
+    animation: none;
+  }
+}
