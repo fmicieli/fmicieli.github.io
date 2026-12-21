@@ -569,7 +569,7 @@ export const projects: Project[] = [
     tagline: "A store with WhatsApp checkout, and its own admin, for a brand of hand-painted fans and tote bags.",
     tags: ["UX/UI", "Design to Code + AI", "Astro"],
     coverImage: "/projects/chacha/cover.jpg",
-    coverAlt: "Chacha store product grid: hand-painted fans and denim tote bags, each with its price and name",
+    coverAlt: "Chacha store on a laptop screen: the product grid with hand-painted fans and denim tote bags, each with its price and name",
     behanceUrl: "",
     contentReady: true,
     hidden: true,
