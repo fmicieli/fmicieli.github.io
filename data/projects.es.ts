@@ -303,7 +303,7 @@ export const projects: Project[] = [
       },
       result: {
         heading: "Resultado",
-        body: "El flujo de transferencias pasó de 6 pasos a 3, manteniendo las validaciones de seguridad necesarias y eliminando la fricción de navegación innecesaria.",
+        body: "El flujo de transferencias pasó de 6 pasos a 3 pasos + pantalla de confirmación, manteniendo las validaciones de seguridad necesarias y eliminando la fricción de navegación innecesaria.",
       },
     },
     caseStudyBlocks: [
@@ -377,7 +377,7 @@ export const projects: Project[] = [
           {
             number: "3",
             title: "Fricción Reducida",
-            description: "3 pasos en lugar de 6. Rápido sin sacrificar la seguridad.",
+            description: "3 pasos + pantalla de confirmación en lugar de 6. Rápido sin sacrificar la seguridad.",
           },
         ],
         annotations: [
@@ -394,7 +394,7 @@ export const projects: Project[] = [
       {
         type: "flow-comparison",
         heading: "Optimización del Flujo de Transferencias",
-        subheading: "De 6 pasos confusos a 3 más claros",
+        subheading: "De 6 pasos confusos a 3 pasos más claros + pantalla de confirmación",
         before: [
           { number: "1", label: "Confirmación de cuenta" },
           { number: "2", label: "Selección de destinatario" },
@@ -406,7 +406,7 @@ export const projects: Project[] = [
         after: [
           { number: "1", label: "Destinatario" },
           { number: "2", label: "Validación de datos" },
-          { number: "3", label: "Monto + cuenta + confirmación" },
+          { number: "3", label: "Monto + cuenta + botón de confirmar" },
         ],
         afterLabel: "Rediseño",
         reductionLabel: "50% de reducción",
@@ -419,7 +419,7 @@ export const projects: Project[] = [
       {
         type: "step-guide",
         heading: "Guía Paso a Paso",
-        subheading: "Cómo funciona el nuevo flujo de transferencias",
+        subheading: "Cómo funciona el nuevo flujo de transferencias: 3 pasos + pantalla de confirmación",
         steps: [
           {
             number: "1",
@@ -467,8 +467,8 @@ export const projects: Project[] = [
             ],
           },
           {
-            number: "4",
-            title: "Éxito",
+            number: "✓",
+            title: "Pantalla de confirmación",
             bullets: [
               "Estado visual claro",
               "Comprobante disponible",
@@ -502,7 +502,7 @@ export const projects: Project[] = [
           {
             title: "Todo en Una Pantalla",
             problem: "Las pantallas fragmentadas alargan el proceso",
-            solution: "Monto + Cuenta + Confirmación en una sola vista",
+            solution: "Monto + Cuenta + Botón de confirmar en una sola vista",
             impact: "Reduce pasos sin perder claridad",
           },
           {
@@ -1119,6 +1119,7 @@ export const projects: Project[] = [
     behanceUrl: "https://www.behance.net/gallery/225357747/Medif-Research-Caso-de-estudio",
     contentReady: false,
     disabled: true,
+    hidden: true,
     plainScroll: true,
     sections: {
       context: { heading: "Contexto y problema", body: "TODO: contenido pendiente" },

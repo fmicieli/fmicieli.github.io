@@ -58,7 +58,7 @@ export const ui: Record<Language, Ui> = {
       viewMore: "View more",
       aboutHeading: "About me",
       aboutText:
-        "3+ years designing digital products for B2B and SaaS environments. Design systems, high-fidelity prototypes, and a workflow enhanced by generative AI to explore, document, and build interfaces independently.",
+        "4+ years designing digital products for B2B and SaaS environments. Design systems, high-fidelity prototypes, and a workflow enhanced by generative AI to explore, document, and build interfaces independently.",
       scrollHint: "Scroll to explore",
     },
     aboutCards: {
@@ -76,7 +76,7 @@ export const ui: Record<Language, Ui> = {
           text: "Specs, redlines, and visual assets ready for development.",
         },
         {
-          title: "AI-Assisted Vibe Coding",
+          title: "AI-Assisted Design to Code",
           text: "Building functional prototypes independently, powered by AI.",
         },
       ],
@@ -120,7 +120,7 @@ export const ui: Record<Language, Ui> = {
       viewMore: "Ver más",
       aboutHeading: "Sobre mí",
       aboutText:
-        "Más de 3 años diseñando productos digitales para entornos B2B y SaaS. Sistemas de diseño, prototipos de alta fidelidad y un flujo de trabajo potenciado por IA generativa para explorar, documentar y construir interfaces de forma independiente.",
+        "Más de 4 años diseñando productos digitales para entornos B2B y SaaS. Sistemas de diseño, prototipos de alta fidelidad y un flujo de trabajo potenciado por IA generativa para explorar, documentar y construir interfaces de forma independiente.",
       scrollHint: "Desliza para explorar",
     },
     aboutCards: {
@@ -138,7 +138,7 @@ export const ui: Record<Language, Ui> = {
           text: "Specs, redlines y assets visuales listos para desarrollo.",
         },
         {
-          title: "Vibe Coding Asistido por IA",
+          title: "Design to Code Asistido por IA",
           text: "Construcción de prototipos funcionales de forma independiente, potenciados por IA.",
         },
       ],

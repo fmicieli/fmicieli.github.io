@@ -34,7 +34,7 @@ const jetBrainsMono = JetBrains_Mono({
 const siteUrl = "https://florenciamicieli.com.ar";
 const title = "Florencia Micieli — UX/UI Designer · Product Design";
 const description =
-  "3+ years designing B2B and SaaS products. Design systems, high-fidelity prototypes, and a workflow powered by generative AI to explore, document, and build interfaces independently.";
+  "4+ years designing B2B and SaaS products. Design systems, high-fidelity prototypes, and a workflow powered by generative AI to explore, document, and build interfaces independently.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

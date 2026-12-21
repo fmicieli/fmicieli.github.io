@@ -816,7 +816,7 @@ export const projects: Project[] = [
       },
       result: {
         heading: "Result",
-        body: "The transfer flow went from 6 steps to 3, keeping the necessary security validations while removing unnecessary navigation friction.",
+        body: "The transfer flow went from 6 steps to 3 steps + a confirmation screen, keeping the necessary security validations while removing unnecessary navigation friction.",
       },
     },
     caseStudyBlocks: [
@@ -890,7 +890,7 @@ export const projects: Project[] = [
           {
             number: "3",
             title: "Reduced Friction",
-            description: "3 steps instead of 6. Fast without sacrificing security.",
+            description: "3 steps + a confirmation screen instead of 6. Fast without sacrificing security.",
           },
         ],
         annotations: [
@@ -907,7 +907,7 @@ export const projects: Project[] = [
       {
         type: "flow-comparison",
         heading: "Transfer Flow Optimization",
-        subheading: "From 6 confusing steps to 3 clearer ones",
+        subheading: "From 6 confusing steps to 3 clearer steps + a confirmation screen",
         before: [
           { number: "1", label: "Account confirmation" },
           { number: "2", label: "Recipient selection" },
@@ -919,7 +919,7 @@ export const projects: Project[] = [
         after: [
           { number: "1", label: "Recipient" },
           { number: "2", label: "Data validation" },
-          { number: "3", label: "Amount + account + confirmation" },
+          { number: "3", label: "Amount + account + confirm button" },
         ],
         afterLabel: "Redesign",
         reductionLabel: "50% reduction",
@@ -932,7 +932,7 @@ export const projects: Project[] = [
       {
         type: "step-guide",
         heading: "Step-by-Step Guide",
-        subheading: "How the new transfer flow works",
+        subheading: "How the new transfer flow works: 3 steps + a confirmation screen",
         steps: [
           {
             number: "1",
@@ -980,8 +980,8 @@ export const projects: Project[] = [
             ],
           },
           {
-            number: "4",
-            title: "Success",
+            number: "✓",
+            title: "Confirmation screen",
             bullets: [
               "Clear visual status",
               "Receipt available",
@@ -1015,7 +1015,7 @@ export const projects: Project[] = [
           {
             title: "Everything on One Screen",
             problem: "Fragmented screens lengthen the process",
-            solution: "Amount + Account + Confirmation in a single view",
+            solution: "Amount + Account + Confirm button in a single view",
             impact: "Reduces steps without losing clarity",
           },
           {
@@ -1632,6 +1632,7 @@ export const projects: Project[] = [
     behanceUrl: "https://www.behance.net/gallery/225357747/Medif-Research-Caso-de-estudio",
     contentReady: false,
     disabled: true,
+    hidden: true,
     plainScroll: true,
     sections: {
       context: { heading: "Context & problem", body: "TODO: content pending" },
