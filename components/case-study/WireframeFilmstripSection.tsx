@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import type { WireframeScreen } from "@/data/projects";
 import { SectionHeading } from "@/components/case-study/SectionHeading";
@@ -56,6 +56,20 @@ function WireframeCard({
   // "however many fit" layout as before, unchanged.
   const responsiveWidth = `min(calc(33.333% - 14px), ${cardWidth}px)`;
 
+  // A real screenshot whose file isn't there yet (e.g. one the owner still has
+  // to add to public/) falls back to the same placeholder box instead of a
+  // broken-image icon. The <img> is already in the server-rendered HTML, so its
+  // error can fire before React hydrates and `onError` would miss it: check
+  // `complete && naturalWidth === 0` on mount too.
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [failed, setFailed] = useState(false);
+  const realSrc = "src" in screen.image ? screen.image.src : null;
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth === 0) setFailed(true);
+  }, [realSrc]);
+  const missing = failed && realSrc !== null;
+
   return (
     <motion.div
       className={fill ? "flex w-full flex-col items-center" : "flex shrink-0 flex-col items-center"}
@@ -65,9 +79,12 @@ function WireframeCard({
       viewport={{ once: false, margin: "-40px" }}
       transition={{ duration: 0.4, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
     >
-      {"placeholder" in screen.image ? (
+      {"placeholder" in screen.image || missing ? (
         <div className="w-full overflow-hidden border border-border" style={{ aspectRatio: SCREEN_ASPECT }}>
-          <ImagePlaceholder spec={screen.image.placeholder} className="h-full w-full" />
+          <ImagePlaceholder
+            spec={"placeholder" in screen.image ? screen.image.placeholder : `${realSrc?.split("/").pop()} (${screen.caption})`}
+            className="h-full w-full"
+          />
         </div>
       ) : (
         <button
@@ -78,7 +95,13 @@ function WireframeCard({
           style={{ aspectRatio: SCREEN_ASPECT }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={screen.image.src} alt={screen.image.alt} className="h-full w-full object-cover" />
+          <img
+            ref={imgRef}
+            src={screen.image.src}
+            alt={screen.image.alt}
+            onError={() => setFailed(true)}
+            className="h-full w-full object-cover"
+          />
         </button>
       )}
       {/* 12px * 1.25 = 15px, 16px * 1.25 = 20px */}
