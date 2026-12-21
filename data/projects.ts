@@ -648,7 +648,7 @@ export const projects: Project[] = [
               "Frontend: Astro and Preact, in TypeScript",
               "Backend / data: a Cloudflare Worker that bridges to Google Sheets (database, through Apps Script) and Google Drive (photos), with Cloudflare Turnstile against bots",
               "Hosting: Cloudflare Workers",
-              "Tests: 116 tests in the store",
+              "Tests: 118 tests in the store",
             ],
           },
         ],
