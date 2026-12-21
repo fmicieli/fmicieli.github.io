@@ -14,7 +14,6 @@ export const projects: Project[] = [
     coverAlt: "Tienda Chacha en la pantalla de una notebook: la grilla de productos con abanicos pintados a mano y tote bags de jean, cada uno con su precio y nombre",
     behanceUrl: "",
     contentReady: true,
-    hidden: true,
     sections: {
       context: { heading: "Contexto y problema", body: "Chacha es mi emprendimiento: hace abanicos y totes pintados a mano y vende por WhatsApp, como muchos comercios chicos de Argentina." },
       process: { heading: "Proceso", body: "Diseñada y construida con Claude Code, en fases que se revisaron en el navegador antes de avanzar: una tienda con cierre por WhatsApp y un admin en el mismo sitio." },

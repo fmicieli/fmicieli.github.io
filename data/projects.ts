@@ -572,7 +572,6 @@ export const projects: Project[] = [
     coverAlt: "Chacha store on a laptop screen: the product grid with hand-painted fans and denim tote bags, each with its price and name",
     behanceUrl: "",
     contentReady: true,
-    hidden: true,
     sections: {
       context: { heading: "Context & problem", body: "Chacha is my own small business: it makes hand-painted fans and tote bags and sells over WhatsApp, like many small businesses in Argentina." },
       process: { heading: "Process", body: "Designed and built with Claude Code, in phases that were reviewed in the browser before moving on: a store with WhatsApp checkout and an admin on the same site." },
