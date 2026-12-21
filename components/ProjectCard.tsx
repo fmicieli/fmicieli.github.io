@@ -8,27 +8,40 @@ export function ProjectCard({ project }: { project: Project }) {
   const disabled = project.disabled ?? false;
 
   const sharedClassName =
-    "group relative flex w-full flex-col overflow-hidden rounded-card border border-border border-t-[var(--color-border-top-highlight)] bg-surface shadow-card backdrop-blur-card sm:h-[190px] sm:flex-row";
+    "group relative flex w-full flex-col overflow-hidden rounded-card border border-border border-t-[var(--color-border-top-highlight)] bg-surface shadow-card backdrop-blur-card sm:min-h-[190px] sm:flex-row";
 
   const content = (
     <>
-      {/* Row layout (sm+) sizes the image off the card's own h-[190px] row
-          height, which leaves plenty of room next to it for the text
-          column. Stacked on mobile instead (image on top, full card
-          width, height driven by its own aspect ratio) — the row layout
-          at a ~343px mobile card width left only ~90-140px for the title/
-          tagline/tags column, not enough to stay legible. */}
-      <div className="relative aspect-[1.157625] w-full shrink-0 overflow-hidden bg-white/5 sm:h-full sm:w-auto">
+      {/* Row layout (sm+): the card is 190px tall at minimum but grows with
+          its text — title, tagline and tags are never clipped, however
+          narrow the column gets. The cover keeps its own proportions
+          (a fixed 220px column, 190px tall at the cover's aspect ratio)
+          instead of stretching with the card; any height the card grows
+          beyond that is filled with a blurred copy of the same cover, so
+          nothing is cropped or distorted. Stacked on mobile instead (image
+          on top, full card width, height driven by its own aspect ratio) —
+          the row layout at a ~343px mobile card width left only ~90-140px
+          for the title/tagline/tags column, not enough to stay legible. */}
+      <div className="relative aspect-[1.157625] w-full shrink-0 overflow-hidden bg-white/5 sm:aspect-auto sm:w-[220px]">
         {project.coverImage ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={project.coverImage}
-            alt={project.coverAlt}
-            className="h-full w-full object-cover object-top"
-          />
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.coverImage}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 hidden h-full w-full scale-125 object-cover blur-2xl sm:block"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.coverImage}
+              alt={project.coverAlt}
+              className="absolute inset-0 h-full w-full object-cover object-top sm:relative sm:inset-auto sm:aspect-[1.157625] sm:h-auto"
+            />
+          </>
         ) : (
           <div
-            className="flex h-full w-full items-center justify-center text-center text-sm text-text-secondary"
+            className="absolute inset-0 flex items-center justify-center text-center text-sm text-text-secondary"
             role="img"
             aria-label={`${project.coverAlt} — image pending replacement`}
           >
@@ -36,9 +49,9 @@ export function ProjectCard({ project }: { project: Project }) {
           </div>
         )}
       </div>
-      <div className="flex w-full flex-1 flex-col overflow-hidden px-6 pt-[18px] pb-6 sm:h-full">
-        <h3 className="line-clamp-1 font-display text-card-title font-bold text-text-primary">{project.title}</h3>
-        <p className="mt-2 line-clamp-3 text-body leading-relaxed text-text-secondary">
+      <div className="flex w-full min-w-0 flex-1 flex-col px-6 pt-[18px] pb-6">
+        <h3 className="font-display text-card-title font-bold text-text-primary">{project.title}</h3>
+        <p className="mt-2 text-body leading-relaxed text-text-secondary">
           {project.tagline}
         </p>
         <ul className="mt-auto flex flex-wrap gap-2 pt-4">

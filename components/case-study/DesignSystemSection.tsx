@@ -1,5 +1,6 @@
 "use client";
 
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import type { DesignSystemTypeRow } from "@/data/projects";
 import { SectionHeading } from "@/components/case-study/SectionHeading";
@@ -80,6 +81,54 @@ function ComponentCell({
   );
 }
 
+// The panel is a fixed composition, not a fluid layout: every size inside a
+// stage is a plain px value (style panel 360px, component cells 210px), so
+// the elements always keep the same proportions to each other. When the
+// container is narrower than the stage, the *whole stage* scales down
+// uniformly (never up) instead of its cells reflowing or stretching to fit.
+// Wide: style panel beside a 3-column component grid. Narrow (a phone or a
+// small tablet, where scaling the wide one down would shrink text to
+// illegibility): the two panels stacked, 2 columns.
+const WIDE_STAGE = 1046; // 360px style panel + 16px gap + 670px component grid (3 x 210px cells)
+const NARROW_STAGE = 450; // both panels stacked, component grid 2 x 210px cells
+const WIDE_MIN_CONTAINER = 800;
+
+function ScaledStage({ width, children }: { width: number; children: ReactNode }) {
+  const outerRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  const [height, setHeight] = useState<number | undefined>(undefined);
+
+  useLayoutEffect(() => {
+    const outer = outerRef.current;
+    const inner = innerRef.current;
+    if (!outer || !inner) return;
+    const update = () => {
+      const next = Math.min(1, outer.clientWidth / width);
+      setScale(next);
+      // A transform doesn't change layout size, so without this the
+      // scaled-down stage would still reserve its full unscaled height.
+      setHeight(inner.offsetHeight * next);
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(outer);
+    observer.observe(inner);
+    return () => observer.disconnect();
+  }, [width]);
+
+  return (
+    <div ref={outerRef} className="w-full [overflow-x:clip]" style={{ height }}>
+      <div
+        ref={innerRef}
+        style={{ width, margin: "0 auto", transform: `scale(${scale})`, transformOrigin: "top left" }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
 export function DesignSystemSection({
   heading,
   subheading,
@@ -112,6 +161,18 @@ export function DesignSystemSection({
     achievementLocked: string;
   };
 }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [wide, setWide] = useState(true);
+  useLayoutEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const update = () => setWide(el.clientWidth >= WIDE_MIN_CONTAINER);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   const selectedDays = new Set([0, 2, 4]);
   // Home / bar-chart / trophy / person — matching the real bottom nav's
   // actual icon set (Today / Progress / Achievements / Profile), not
@@ -143,15 +204,17 @@ export function DesignSystemSection({
   return (
     <div className="flex h-full flex-1 flex-col">
       <SectionHeading heading={heading} subheading={subheading} />
-      <div className="mt-title-to-content flex flex-1 flex-col justify-center gap-6">
+      <div ref={wrapRef} className="mt-title-to-content flex flex-1 flex-col justify-center gap-6">
         {/* Style on the left, components on the right — two independent
             panels instead of one long stacked sheet, so growing the
             component catalog doesn't just keep making the section taller.
             Stretched to equal height (the default for a grid row) so the
             shorter panel grows to fill whatever height the taller one
             sets — in practice that's the component grid's own min-h-per-
-            cell total (see ComponentCell), not the style panel's content. */}
-        <div className="grid gap-4 lg:grid-cols-[360px_1fr]">
+            cell total (see ComponentCell), not the style panel's content.
+            Fixed-px composition inside a ScaledStage — see ScaledStage. */}
+        <ScaledStage width={wide ? WIDE_STAGE : NARROW_STAGE}>
+        <div className={wide ? "grid grid-cols-[360px_670px] gap-4" : "grid grid-cols-1 gap-4"}>
           <motion.div
             className="font-stride-sans h-full overflow-hidden rounded-card border"
             style={{ borderColor: DK_LINE, background: DK_BG }}
@@ -248,19 +311,17 @@ export function DesignSystemSection({
           </motion.div>
 
           <motion.div
-            // auto-fit/minmax instead of a fixed grid-cols-2 sm:grid-cols-3:
-            // at in-between widths (e.g. ~700px, still one column in the
-            // outer [360px_1fr] split but already past sm) 3 fixed columns
-            // left cells at ~180px — too narrow for "button / primary",
-            // "button / secondary", and the text fields at their 1.15x
-            // scale, clipping under overflow-hidden. auto-fit picks
-            // however many 210px+ columns actually fit at any width, so a
-            // cell is never narrower than what its content needs — width
-            // always fits; on a narrow-enough viewport that means fewer
-            // columns (down to 1) and a taller panel instead, which is the
-            // deliberate tradeoff (page scroll, not clipped content).
+            // A fixed column count per composition (3 wide, 2 narrow), not
+            // auto-fit: cells stay 210px, the width "button / primary", the
+            // text fields and the rest were sized for at their 1.15x scale
+            // (see ComponentCell). The stage scaling handles any narrower
+            // container, so the grid itself never has to reflow.
             className="font-stride-sans grid h-full auto-rows-fr gap-2.5 rounded-card border p-2.5"
-            style={{ borderColor: DK_LINE, background: DK_BG, gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))" }}
+            style={{
+              borderColor: DK_LINE,
+              background: DK_BG,
+              gridTemplateColumns: `repeat(${wide ? 3 : 2}, minmax(0, 1fr))`,
+            }}
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, margin: "-40px" }}
@@ -492,6 +553,7 @@ export function DesignSystemSection({
             </ComponentCell>
           </motion.div>
         </div>
+        </ScaledStage>
       </div>
     </div>
   );

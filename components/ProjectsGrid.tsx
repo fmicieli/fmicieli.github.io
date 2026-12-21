@@ -24,9 +24,11 @@ export function ProjectsGrid() {
             each card is squeezed to ~half the container, and the row
             layout's text column collapses to a sliver (~30px at a 768px
             tablet width) well before there's room for it. Splitting the
-            grid later, at `lg` (1024px), keeps cards full-width (and the
-            row layout comfortable) through the whole tablet range. */}
-        <div className="grid gap-8 lg:grid-cols-2">
+            grid later, at `xl` (1280px), keeps cards full-width (and the
+            row layout comfortable) through the whole tablet and small
+            laptop range — at `lg` (1024px) each card was only ~394px wide,
+            leaving a ~126px text column once the 220px cover is taken out. */}
+        <div className="grid gap-8 xl:grid-cols-2">
           {projects.map((project, i) => (
             <Reveal key={project.slug} delay={i * 0.05}>
               <ProjectCard project={project} />
