@@ -62,7 +62,7 @@ export function BrowserMockupSection({
 }: {
   heading: string;
   subheading: string;
-  /** Text shown in the window's address pill. */
+  /** Default text for every window's address pill (a screen can set its own). */
   url: string;
   screens: BrowserScreen[];
 }) {
@@ -71,12 +71,15 @@ export function BrowserMockupSection({
   // since at a third of the page width the UI text is too small to read.
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const openScreen = openIndex !== null ? screens[openIndex] : null;
+  // One column per window up to four (3 for the admin trio, 4 for the store flow).
+  // Written out in full so Tailwind sees the class names.
+  const columns = screens.length >= 4 ? "sm:grid-cols-4" : "sm:grid-cols-3";
 
   return (
     <div className="flex h-full flex-1 flex-col">
       <SectionHeading heading={heading} subheading={subheading} />
       <div className="mt-title-to-content flex flex-1 flex-col justify-center">
-        <div className="grid grid-cols-1 gap-x-[21px] gap-y-6 pt-1 sm:grid-cols-3 sm:grid-rows-[auto_auto] sm:gap-y-0">
+        <div className={`grid grid-cols-1 gap-x-[21px] gap-y-6 pt-1 ${columns} sm:grid-rows-[auto_auto] sm:gap-y-0`}>
           {screens.map((screen, i) => (
             <motion.div
               key={screen.caption}
@@ -92,7 +95,7 @@ export function BrowserMockupSection({
                 aria-label={`View ${screen.caption} in detail`}
                 className="block h-fit w-full min-w-0 self-start text-left transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
               >
-                <BrowserWindow url={url} image={screen.image} />
+                <BrowserWindow url={screen.url ?? url} image={screen.image} />
               </button>
               <p className="text-center text-[15px] leading-5 text-text-secondary">{screen.caption}</p>
             </motion.div>

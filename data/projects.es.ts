@@ -38,16 +38,15 @@ export const projects: Project[] = [
         ],
       },
       {
-        type: "wireframe-filmstrip",
+        type: "browser-mockups",
         heading: "02 · Decisión clave",
         subheading: "El cierre de compra es en un solo paso: quien compra elige productos y el pedido sale armado por WhatsApp, con el número de pedido, los productos, el nombre, la entrega y la forma de pago. El carrito y los datos del comprador comparten una sola pantalla, sin botón “Continuar”. Cada tienda funciona en un solo modo, WhatsApp o pago online, sin carritos mixtos: mezclarlos suma decisiones al comprador y casos borde en los pedidos. Esta primera versión solo cierra por WhatsApp, y el pago y la entrega se acuerdan en el chat.",
-        cardWidth: 180,
+        url: "chacha-tienda.../",
         screens: [
-          { caption: "Inicio", image: { src: "/projects/chacha/tienda-01-home.jpg", alt: "Inicio de la tienda Chacha en el celular, con el banner y los accesorios destacados" } },
-          { caption: "Ficha de producto", image: { src: "/projects/chacha/tienda-02-producto.jpg", alt: "Ficha de producto con el precio, el selector de cantidad y el botón Agregar al carrito" } },
-          { caption: "Carrito", image: { src: "/projects/chacha/tienda-03-carrito.jpg", alt: "Carrito con dos productos y el subtotal" } },
-          { caption: "Datos y envío", image: { src: "/projects/chacha/tienda-04-datos-y-envio.jpg", alt: "Datos de quien compra, verificación anti-bots y el botón Enviar pedido por WhatsApp" } },
-          { caption: "Mensaje de WhatsApp — ilustración del mensaje que genera la tienda", image: { src: "/projects/chacha/tienda-05-whatsapp-mensaje.jpg", alt: "Ilustración del mensaje de WhatsApp que genera la tienda con el pedido" } },
+          { caption: "Inicio", url: "chacha-tienda.../", image: { src: "/projects/chacha/desk-01-home.jpg", alt: "Inicio de la tienda Chacha en escritorio, con el banner y los accesorios destacados" } },
+          { caption: "Ficha de producto", url: "chacha-tienda.../producto", image: { src: "/projects/chacha/desk-02-producto.jpg", alt: "Ficha de producto con la foto, el precio, el selector de cantidad y el botón Agregar al carrito" } },
+          { caption: "Carrito", url: "chacha-tienda.../carrito", image: { src: "/projects/chacha/desk-03-carrito.jpg", alt: "Carrito con dos productos, el subtotal y el comienzo del formulario con los datos de quien compra" } },
+          { caption: "Datos y envío", url: "chacha-tienda.../carrito", image: { src: "/projects/chacha/desk-04-datos-y-envio.jpg", alt: "Datos de quien compra, forma de pago, verificación anti-bots y el botón Enviar pedido por WhatsApp" } },
         ],
       },
       {
@@ -75,7 +74,7 @@ export const projects: Project[] = [
       {
         type: "browser-mockups",
         heading: "04 · Panel de administración",
-        subheading: "El admin vive en /admin, en el mismo sitio que la tienda, y solo puede entrar la cuenta de Google del negocio: no hay contraseñas propias que construir ni mantener. Tiene dos pestañas, Pedidos y Productos, y funciona desde el celular. Cada pedido llega como pendiente y reserva su stock por 24 horas. La dueña lo confirma o lo cancela, con la opción de deshacer, y puede abrir un chat de WhatsApp con quien compró desde el pedido. Los productos se cargan con fotos, variantes y stock; las fotos se achican en el navegador y se guardan en el Drive del negocio, y todos los datos viven en la planilla de Google del propio negocio.",
+        subheading: "El admin vive en /admin, en el mismo sitio que la tienda, y solo puede entrar la cuenta de Google del negocio: no hay contraseñas propias que construir ni mantener. Tiene dos pestañas, Pedidos y Productos. Cada pedido llega como pendiente y reserva su stock por 24 horas. La dueña lo confirma o lo cancela, con la opción de deshacer, y puede abrir un chat de WhatsApp con quien compró desde el pedido. Los productos se cargan con fotos, variantes y stock; las fotos se achican en el navegador y se guardan en el Drive del negocio, y todos los datos viven en la planilla de Google del propio negocio.",
         url: "chacha-tienda.../admin",
         screens: [
           { caption: "Pedidos, organizados por estado (datos de ejemplo)", image: { src: "/projects/chacha/admin-02.jpg", alt: "Panel de administración: la lista de pedidos con pedidos de ejemplo, con pestañas por estado" } },
@@ -104,8 +103,22 @@ export const projects: Project[] = [
         note: "La IA propuso opciones y escribió el código; las decisiones de producto y de arquitectura se eligieron y aprobaron antes de construir sobre ellas.",
       },
       {
+        type: "wireframe-filmstrip",
+        heading: "06 · Responsive",
+        subheading: "Las secciones anteriores muestran la versión de escritorio para explicar lo que se construyó. La tienda y el admin también se adaptan al celular: el diseño pasa a una sola columna, el menú se colapsa, y el carrito y los datos de quien compra siguen compartiendo una sola pantalla. El admin también funciona desde el celular, así que quien administra puede gestionar pedidos, productos y stock sin una computadora, y el mensaje del pedido está pensado para leerse en WhatsApp.",
+        cardWidth: 150,
+        screens: [
+          { caption: "Inicio", image: { src: "/projects/chacha/tienda-01-home.jpg", alt: "Inicio de la tienda Chacha en el celular, con el banner y los accesorios destacados" } },
+          { caption: "Ficha de producto", image: { src: "/projects/chacha/tienda-02-producto.jpg", alt: "Ficha de producto en el celular con el precio, el selector de cantidad y el botón Agregar al carrito" } },
+          { caption: "Carrito", image: { src: "/projects/chacha/tienda-03-carrito.jpg", alt: "Carrito en el celular con dos productos y el subtotal" } },
+          { caption: "Datos y envío", image: { src: "/projects/chacha/tienda-04-datos-y-envio.jpg", alt: "Datos de quien compra, verificación anti-bots y el botón Enviar pedido por WhatsApp, en el celular" } },
+          { caption: "Mensaje de WhatsApp (ilustración)", image: { src: "/projects/chacha/tienda-05-whatsapp-mensaje.jpg", alt: "Ilustración del mensaje de WhatsApp que genera la tienda con el pedido" } },
+          { caption: "Acceso al admin", image: { src: "/projects/chacha/admin-01-acceso.jpg", alt: "Acceso al admin en el celular: Administrá tu tienda, con el botón Acceder con Google" } },
+        ],
+      },
+      {
         type: "bullet-cards",
-        heading: "06 · Stack",
+        heading: "07 · Stack",
         cards: [
           {
             label: "Stack",
@@ -120,7 +133,7 @@ export const projects: Project[] = [
       },
       {
         type: "text-intro",
-        heading: "07 · Resultado y próximos pasos",
+        heading: "08 · Resultado y próximos pasos",
         paragraphs: [
           "Publicada con el catálogo real y probada de punta a punta con pedidos de prueba. El emprendimiento está en pausa, así que todavía no recibió pedidos reales.",
           "Se planean dos líneas: una versión con pago online, como un modo aparte que no se mezcla con el de WhatsApp, y consolidar lo construido en una plantilla reutilizable que se pueda adaptar a otros comercios.",
@@ -128,7 +141,7 @@ export const projects: Project[] = [
       },
       {
         type: "links",
-        heading: "08 · Links",
+        heading: "09 · Links",
         links: [
           { label: "Tienda", description: "La tienda publicada, conectada al catálogo real.", href: "https://chacha-tienda.atlas-de5cd208129d.workers.dev/" },
         ],

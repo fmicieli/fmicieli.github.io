@@ -26,7 +26,12 @@ export type ImpactCard = { title: string; problem: string; solution: string; imp
 export type NextPhase = { title: string; items: string[] };
 export type CaseStudyImage = { src: string; alt: string };
 /** A desktop screenshot shown whole inside a browser-window frame (BrowserMockupSection). */
-export type BrowserScreen = { caption: string; image: CaseStudyImage };
+export type BrowserScreen = {
+  caption: string;
+  image: CaseStudyImage;
+  /** Address shown in this window's URL pill; defaults to the block's `url`. */
+  url?: string;
+};
 export type LabeledImage = CaseStudyImage & { label: string };
 
 /** Generic columns+rows table, reused across every Tribu Music spec table
@@ -582,16 +587,15 @@ export const projects: Project[] = [
         ],
       },
       {
-        type: "wireframe-filmstrip",
+        type: "browser-mockups",
         heading: "02 · Key decision",
         subheading: "Checkout happens in one step: the buyer picks products and the order goes out already assembled over WhatsApp, with the order number, the items, the buyer's name, the delivery and the payment method. The cart and the buyer's details share a single screen, with no “Continue” button. Each store works in a single mode, WhatsApp or online payment, with no mixed carts: mixing them adds decisions for the buyer and edge cases in orders. This first version only closes over WhatsApp, and payment and delivery are agreed in the chat.",
-        cardWidth: 180,
+        url: "chacha-tienda.../",
         screens: [
-          { caption: "Home", image: { src: "/projects/chacha/tienda-01-home.jpg", alt: "Chacha store home on mobile, with the banner and the featured accessories" } },
-          { caption: "Product page", image: { src: "/projects/chacha/tienda-02-producto.jpg", alt: "Product page with the price, quantity selector and the Add to cart button" } },
-          { caption: "Cart", image: { src: "/projects/chacha/tienda-03-carrito.jpg", alt: "Cart with two products and the subtotal" } },
-          { caption: "Details and send", image: { src: "/projects/chacha/tienda-04-datos-y-envio.jpg", alt: "Buyer details, bot check and the Send order by WhatsApp button" } },
-          { caption: "WhatsApp message — an illustration of the message the store generates", image: { src: "/projects/chacha/tienda-05-whatsapp-mensaje.jpg", alt: "Illustration of the WhatsApp message the store generates with the order" } },
+          { caption: "Home", url: "chacha-tienda.../", image: { src: "/projects/chacha/desk-01-home.jpg", alt: "Chacha store home on desktop, with the banner and the featured accessories" } },
+          { caption: "Product page", url: "chacha-tienda.../producto", image: { src: "/projects/chacha/desk-02-producto.jpg", alt: "Product page with the photo, the price, the quantity selector and the Add to cart button" } },
+          { caption: "Cart", url: "chacha-tienda.../carrito", image: { src: "/projects/chacha/desk-03-carrito.jpg", alt: "Cart with two products, the subtotal and the start of the buyer's details form" } },
+          { caption: "Details and send", url: "chacha-tienda.../carrito", image: { src: "/projects/chacha/desk-04-datos-y-envio.jpg", alt: "Buyer details, payment method, bot check and the Send order by WhatsApp button" } },
         ],
       },
       {
@@ -619,7 +623,7 @@ export const projects: Project[] = [
       {
         type: "browser-mockups",
         heading: "04 · Admin panel",
-        subheading: "The admin lives at /admin, on the same site as the store, and only the business's Google account can sign in: there are no passwords to build or maintain. It has two tabs, Orders and Products, and it works from a phone. Each order arrives as pending and reserves its stock for 24 hours. The owner confirms or cancels it, with an undo, and can open a WhatsApp chat with the buyer from the order. Products are loaded with photos, variants and stock; the photos are resized in the browser and saved in the business's Drive, and all the data lives in the business's own Google Sheet.",
+        subheading: "The admin lives at /admin, on the same site as the store, and only the business's Google account can sign in: there are no passwords to build or maintain. It has two tabs, Orders and Products. Each order arrives as pending and reserves its stock for 24 hours. The owner confirms or cancels it, with an undo, and can open a WhatsApp chat with the buyer from the order. Products are loaded with photos, variants and stock; the photos are resized in the browser and saved in the business's Drive, and all the data lives in the business's own Google Sheet.",
         url: "chacha-tienda.../admin",
         screens: [
           { caption: "Orders, sorted by status (sample data)", image: { src: "/projects/chacha/admin-02.jpg", alt: "Admin panel: the orders list with sample orders, with tabs by status" } },
@@ -648,8 +652,22 @@ export const projects: Project[] = [
         note: "The AI proposed options and wrote the code; the product and architecture decisions were chosen and approved before building on them.",
       },
       {
+        type: "wireframe-filmstrip",
+        heading: "06 · Responsive",
+        subheading: "The sections above show the desktop version to explain what was built. Both the store and the admin also adapt to the phone: the layout moves to a single column, the menu collapses, and the cart and the buyer's details still share one screen. The admin works from the phone too, so the owner can manage orders, products and stock without a computer, and the order message is built to be read in WhatsApp.",
+        cardWidth: 150,
+        screens: [
+          { caption: "Home", image: { src: "/projects/chacha/tienda-01-home.jpg", alt: "Chacha store home on mobile, with the banner and the featured accessories" } },
+          { caption: "Product page", image: { src: "/projects/chacha/tienda-02-producto.jpg", alt: "Product page on mobile with the price, quantity selector and the Add to cart button" } },
+          { caption: "Cart", image: { src: "/projects/chacha/tienda-03-carrito.jpg", alt: "Cart on mobile with two products and the subtotal" } },
+          { caption: "Details and send", image: { src: "/projects/chacha/tienda-04-datos-y-envio.jpg", alt: "Buyer details, bot check and the Send order by WhatsApp button, on mobile" } },
+          { caption: "WhatsApp message (illustration)", image: { src: "/projects/chacha/tienda-05-whatsapp-mensaje.jpg", alt: "Illustration of the WhatsApp message the store generates with the order" } },
+          { caption: "Admin sign-in", image: { src: "/projects/chacha/admin-01-acceso.jpg", alt: "Admin sign-in on mobile: Manage your store, with the Sign in with Google button" } },
+        ],
+      },
+      {
         type: "bullet-cards",
-        heading: "06 · Stack",
+        heading: "07 · Stack",
         cards: [
           {
             label: "Stack",
@@ -664,7 +682,7 @@ export const projects: Project[] = [
       },
       {
         type: "text-intro",
-        heading: "07 · Result and next steps",
+        heading: "08 · Result and next steps",
         paragraphs: [
           "Published with the real catalog and tested end to end with test orders. The business is on pause, so it hasn't received real orders yet.",
           "Two directions are planned: a version with online payment, as a separate mode that never mixes with the WhatsApp one, and consolidating what was built into a reusable template that can be adapted to other small businesses.",
@@ -672,7 +690,7 @@ export const projects: Project[] = [
       },
       {
         type: "links",
-        heading: "08 · Links",
+        heading: "09 · Links",
         links: [
           { label: "Store", description: "The live store, connected to the real catalog.", href: "https://chacha-tienda.atlas-de5cd208129d.workers.dev/" },
         ],
