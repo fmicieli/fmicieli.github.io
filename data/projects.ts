@@ -613,9 +613,9 @@ export const projects: Project[] = [
         cardWidth: 170,
         screens: [
           { caption: "Sign in", image: { src: "/projects/chacha/admin-01-acceso.jpg", alt: "Admin sign-in screen with the Sign in with Google button" } },
-          { caption: "Orders", image: { src: "/projects/chacha/admin-02.jpg", alt: "Admin panel: orders" } },
-          { caption: "Order detail", image: { src: "/projects/chacha/admin-03.jpg", alt: "Admin panel: order detail" } },
-          { caption: "Products", image: { src: "/projects/chacha/admin-04.jpg", alt: "Admin panel: products" } },
+          { caption: "Orders, with tabs by status: pending, confirmed, canceled and expired", image: { src: "/projects/chacha/admin-02.jpg", alt: "Admin panel: the orders list, with tabs for pending, confirmed, canceled and expired orders" } },
+          { caption: "Products, with stock, store visibility and a quick way to deduct sales made in person or on Instagram", image: { src: "/projects/chacha/admin-03.jpg", alt: "Admin panel: the product list with stock, store visibility and a stock shortcut" } },
+          { caption: "New product, with a live preview of how it will look in the store", image: { src: "/projects/chacha/admin-04.jpg", alt: "Admin panel: the new product form with a preview of the store listing" } },
         ],
       },
       {

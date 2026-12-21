@@ -79,9 +79,9 @@ export const projects: Project[] = [
         cardWidth: 170,
         screens: [
           { caption: "Acceso", image: { src: "/projects/chacha/admin-01-acceso.jpg", alt: "Pantalla de ingreso al admin con el botón Acceder con Google" } },
-          { caption: "Pedidos", image: { src: "/projects/chacha/admin-02.jpg", alt: "Panel de administración: pedidos" } },
-          { caption: "Detalle del pedido", image: { src: "/projects/chacha/admin-03.jpg", alt: "Panel de administración: detalle de un pedido" } },
-          { caption: "Productos", image: { src: "/projects/chacha/admin-04.jpg", alt: "Panel de administración: productos" } },
+          { caption: "Pedidos, con pestañas por estado: pendientes, confirmadas, canceladas y vencidas", image: { src: "/projects/chacha/admin-02.jpg", alt: "Panel de administración: la lista de pedidos, con pestañas de pendientes, confirmadas, canceladas y vencidas" } },
+          { caption: "Productos, con stock, visibilidad en la tienda y acceso rápido para descontar ventas del local o de Instagram", image: { src: "/projects/chacha/admin-03.jpg", alt: "Panel de administración: la lista de productos con stock, visibilidad en la tienda y acceso rápido al stock" } },
+          { caption: "Nuevo producto, con una vista previa de cómo se ve en la tienda mientras se carga", image: { src: "/projects/chacha/admin-04.jpg", alt: "Panel de administración: el formulario de nuevo producto con una vista previa de la ficha en la tienda" } },
         ],
       },
       {
