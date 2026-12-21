@@ -98,6 +98,9 @@ export type CaseStudyBlock =
        * plain rounded crop — for a raw screenshot with no device frame of
        * its own baked in. */
       deviceFrame?: boolean;
+      /** The single image already carries its own device mockup (a transparent
+       * image, e.g. a laptop): shown as is, wider, with no border or crop. */
+      frameless?: boolean;
     }
   | {
       type: "problem";
@@ -569,7 +572,7 @@ export const projects: Project[] = [
     tagline: "A store with WhatsApp checkout, and its own admin, for a brand of hand-painted fans and tote bags.",
     tags: ["UX/UI", "Design to Code + AI", "Astro"],
     coverImage: "/projects/chacha/cover.jpg",
-    coverAlt: "Chacha store on a laptop screen: the product grid with hand-painted fans and denim tote bags, each with its price and name",
+    coverAlt: "Chacha store product grid: hand-painted fans and denim tote bags, each with its price and name",
     behanceUrl: "",
     contentReady: true,
     sections: {
@@ -583,6 +586,10 @@ export const projects: Project[] = [
         type: "hero",
         title: "Chacha",
         subtitle: "An online store where the order goes out already assembled over WhatsApp, and an admin so the owner can manage the catalog without touching code.",
+        images: [
+          { src: "/projects/chacha/hero-laptop.webp", alt: "Chacha store on a laptop: the product grid with hand-painted fans and denim tote bags" },
+        ],
+        frameless: true,
         meta: [],
         tags: ["UX/UI · product", "Design to Code + AI", "Astro / Cloudflare"],
       },

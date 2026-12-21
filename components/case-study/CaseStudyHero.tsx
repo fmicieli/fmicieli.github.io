@@ -21,6 +21,7 @@ export function CaseStudyHero({
   watermark,
   mockupRadius = "3.25rem",
   deviceFrame = false,
+  frameless = false,
 }: {
   title: string;
   subtitle: string;
@@ -44,6 +45,10 @@ export function CaseStudyHero({
    * project. Ignored for `video`, which already reads as device chrome on
    * its own. */
   deviceFrame?: boolean;
+  /** The single image already is a finished mockup (transparent background,
+   * e.g. a laptop): shown wide and as is — no border, crop, radius or shadow
+   * box around it. */
+  frameless?: boolean;
 }) {
   const text = (
     <div className="text-left">
@@ -133,6 +138,16 @@ export function CaseStudyHero({
 
   const mockup = useDeviceFrame ? (
     visual
+  ) : frameless && singleImage ? (
+    <motion.div
+      initial={{ opacity: 0, y: 24, scale: 0.95 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: false, margin: "-40px" }}
+      transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      className="mx-auto w-full max-w-[640px]"
+    >
+      {visual}
+    </motion.div>
   ) : (
     <motion.div
       initial={{ opacity: 0, y: 24, scale: 0.95 }}

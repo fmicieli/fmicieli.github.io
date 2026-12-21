@@ -11,7 +11,7 @@ export const projects: Project[] = [
     tagline: "Una tienda con cierre por WhatsApp y un admin propio, para una marca de abanicos y totes pintados a mano.",
     tags: ["UX/UI", "Design to Code + IA", "Astro"],
     coverImage: "/projects/chacha/cover.jpg",
-    coverAlt: "Tienda Chacha en la pantalla de una notebook: la grilla de productos con abanicos pintados a mano y tote bags de jean, cada uno con su precio y nombre",
+    coverAlt: "Grilla de productos de la tienda Chacha: abanicos pintados a mano y tote bags de jean, cada uno con su precio y nombre",
     behanceUrl: "",
     contentReady: true,
     sections: {
@@ -25,6 +25,10 @@ export const projects: Project[] = [
         type: "hero",
         title: "Chacha",
         subtitle: "Una tienda online donde el pedido sale armado por WhatsApp, y un admin para que la dueña maneje el catálogo sin tocar código.",
+        images: [
+          { src: "/projects/chacha/hero-laptop.webp", alt: "Tienda Chacha en una notebook: la grilla de productos con abanicos pintados a mano y tote bags de jean" },
+        ],
+        frameless: true,
         meta: [],
         tags: ["UX/UI · producto", "Design to Code + IA", "Astro / Cloudflare"],
       },

@@ -93,6 +93,7 @@ export function CaseStudyBlocks({
                 watermark={block.watermark}
                 mockupRadius={block.mockupRadius}
                 deviceFrame={block.deviceFrame}
+                frameless={block.frameless}
               />
             </div>
           );
