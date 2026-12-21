@@ -9,8 +9,12 @@ import { Modal } from "@/components/Modal";
 /**
  * A desktop screenshot inside a browser-window frame (title bar with the three
  * window dots and an address pill), drawn entirely in CSS — there is no frame
- * asset, unlike IPhoneMockup. The screenshot is shown whole, never cropped:
- * the body just takes the image's own height at the column's width.
+ * asset, unlike IPhoneMockup. The screenshot is shown whole, never cropped.
+ *
+ * Every window has exactly the same size: the body is a fixed-ratio box
+ * (SCREENSHOT_ASPECT, the tallest screenshot's ratio) and the image sits at
+ * its top; a screenshot that is a little shorter just leaves white page below
+ * it (the captured admin UI is white), instead of making its window shorter.
  *
  * The frame uses the same translucent surface / hairline border as the other
  * case-study cards, so it reads as part of the page instead of a pasted-in
@@ -21,6 +25,9 @@ import { Modal } from "@/components/Modal";
  * ratios end up with different window heights, yet every caption still starts
  * on the same line.
  */
+/** Ratio of the tallest admin screenshot (1800x1137): all windows use it. */
+const SCREENSHOT_ASPECT = "1800 / 1137";
+
 function BrowserWindow({ url, image }: { url: string; image: BrowserScreen["image"] }) {
   return (
     <div className="overflow-hidden rounded-[8px] border border-border border-t-[var(--color-border-top-highlight)] bg-surface shadow-card">
@@ -30,14 +37,19 @@ function BrowserWindow({ url, image }: { url: string; image: BrowserScreen["imag
           <span className="h-[8px] w-[8px] rounded-full bg-white/30" />
           <span className="h-[8px] w-[8px] rounded-full bg-white/30" />
         </div>
-        <div className="mx-auto flex h-[16px] w-[68%] items-center justify-center rounded-full bg-white/[0.08] px-2">
+        {/* min-w-0 + flex-1 (not a fixed %): the pill shrinks and truncates in a
+            narrow column, so the frame never gets wider than its column and
+            overlaps its neighbor. */}
+        <div className="flex h-[16px] min-w-0 flex-1 items-center justify-center rounded-full bg-white/[0.08] px-2">
           <span className="truncate text-[10px] leading-none text-text-secondary">{url}</span>
         </div>
         {/* Same width as the dots so the address pill stays centered. */}
         <div className="w-[34px] shrink-0" />
       </div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={image.src} alt={image.alt} className="block h-auto w-full bg-white" />
+      <div className="w-full bg-white" style={{ aspectRatio: SCREENSHOT_ASPECT }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={image.src} alt={image.alt} className="block h-full w-full object-contain object-top" />
+      </div>
     </div>
   );
 }
@@ -68,7 +80,7 @@ export function BrowserMockupSection({
           {screens.map((screen, i) => (
             <motion.div
               key={screen.caption}
-              className="grid grid-rows-[auto_auto] gap-y-[15px] sm:row-span-2 sm:grid-rows-subgrid"
+              className="grid min-w-0 grid-rows-[auto_auto] gap-y-[15px] sm:row-span-2 sm:grid-rows-subgrid"
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, margin: "-40px" }}
@@ -78,7 +90,7 @@ export function BrowserMockupSection({
                 type="button"
                 onClick={() => setOpenIndex(i)}
                 aria-label={`View ${screen.caption} in detail`}
-                className="block h-fit w-full self-start text-left transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+                className="block h-fit w-full min-w-0 self-start text-left transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
               >
                 <BrowserWindow url={url} image={screen.image} />
               </button>
