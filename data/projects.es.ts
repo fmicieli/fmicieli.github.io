@@ -361,17 +361,17 @@ export const projects: Project[] = [
           {
             before: { src: "/projects/stride/wireframes-lofi/a2-meta.jpg", alt: "Wireframe de baja fidelidad: pantalla de selección de meta del onboarding" },
             after: { src: "/projects/stride/wireframes-hifi/a2-meta.png", alt: "Pantalla de alta fidelidad: selección de meta del onboarding" },
-            caption: "Meta — Las opciones pasaron a decir la acción completa (\"Correr 5K\") y las distancias técnicas se explican (\"21K (medio maratón)\"), porque los principiantes no conocen la jerga del running.",
+            caption: "Meta — Opciones con la acción completa (\"Correr 5K\") y distancias explicadas (\"21K (medio maratón)\") para principiantes.",
           },
           {
             before: { src: "/projects/stride/wireframes-lofi/a7-cuenta.jpg", alt: "Wireframe de baja fidelidad: pantalla de creación de cuenta del onboarding" },
             after: { src: "/projects/stride/wireframes-hifi/a7-cuenta.png", alt: "Pantalla de alta fidelidad: creación de cuenta del onboarding" },
-            caption: "Cuenta — Sumé el nombre para personalizar la pantalla Hoy, validación en el momento, confirmación de contraseña y un acceso para quien ya tiene cuenta. Saqué el inicio de sesión con Apple porque el prototipo corre en web.",
+            caption: "Cuenta — El nombre personaliza Hoy, con validación y acceso para quien ya tiene cuenta. Se quitó Apple (prototipo web).",
           },
           {
             before: { src: "/projects/stride/wireframes-lofi/b1-hoy.jpg", alt: "Wireframe de baja fidelidad: pantalla Hoy con el entrenamiento del día" },
             after: { src: "/projects/stride/wireframes-hifi/b1-hoy.png", alt: "Pantalla de alta fidelidad: Hoy, con el entrenamiento del día" },
-            caption: "Hoy — En lugar de mandar al plan completo, la pantalla responde todo de un vistazo: el entrenamiento de hoy, un anillo de progreso, la racha, el tiempo de la semana y los próximos días. La navegación pasó de 2 a 4 pestañas.",
+            caption: "Hoy — En vez de mandar al plan, muestra todo de un vistazo: entrenamiento, anillo de progreso, racha y próximos días.",
           },
         ],
       },

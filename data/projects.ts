@@ -895,17 +895,17 @@ export const projects: Project[] = [
           {
             before: { src: "/projects/stride/wireframes-lofi/a2-meta.jpg", alt: "Low-fidelity wireframe: onboarding goal selection screen" },
             after: { src: "/projects/stride/wireframes-hifi/a2-meta.png", alt: "High-fidelity screen: onboarding goal selection" },
-            caption: "Goal — Options now state the full action (\"Run 5K\") and technical distances are explained (\"21K (half marathon)\"), because beginners don't know running jargon.",
+            caption: "Goal — Options name the full action (\"Run 5K\") and explain \"21K (half marathon)\", since beginners don't know the jargon.",
           },
           {
             before: { src: "/projects/stride/wireframes-lofi/a7-cuenta.jpg", alt: "Low-fidelity wireframe: onboarding account creation screen" },
             after: { src: "/projects/stride/wireframes-hifi/a7-cuenta.png", alt: "High-fidelity screen: onboarding account creation" },
-            caption: "Account — I added a name field to personalize the Today screen, inline validation, password confirmation and a sign-in link for returning users. I dropped Apple sign-in because the prototype runs on the web.",
+            caption: "Account — A name field personalizes Today, with inline validation and a sign-in link. Apple sign-in was dropped (web prototype).",
           },
           {
             before: { src: "/projects/stride/wireframes-lofi/b1-hoy.jpg", alt: "Low-fidelity wireframe: Today screen with today's workout" },
             after: { src: "/projects/stride/wireframes-hifi/b1-hoy.png", alt: "High-fidelity screen: Today, with today's workout" },
-            caption: "Today — Instead of linking out to the full plan, the screen now answers everything at a glance: today's workout, a progress ring, the current streak, weekly time and the next days. Navigation grew from 2 to 4 tabs.",
+            caption: "Today — Instead of linking to the plan, it shows everything at a glance: workout, progress ring, streak and next days.",
           },
         ],
       },
