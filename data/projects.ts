@@ -478,6 +478,27 @@ export type CaseStudyBlock =
       currentScreens: { placeholder: string }[];
       solutionLabel: string;
       solutionScreens: { placeholder: string }[];
+    }
+  | {
+      type: "concept-explorations";
+      heading: string;
+      subheading?: string;
+      images: { placeholder: string }[];
+      table: SimpleTable;
+    }
+  | {
+      type: "before-after-pairs";
+      heading: string;
+      subheading?: string;
+      pairs: { before: WireframeScreen["image"]; after: WireframeScreen["image"]; caption: string }[];
+    }
+  | {
+      type: "links";
+      heading: string;
+      subheading?: string;
+      /** An item without `href` renders as plain text instead of a link —
+       * for a destination that doesn't exist yet. */
+      links: { label: string; description?: string; href?: string }[];
     };
 
 export type Project = {
@@ -518,6 +539,100 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "chacha",
+    title: "Chacha",
+    tagline: "[COMPLETAR]",
+    tags: ["[COMPLETAR]"],
+    coverImage: null,
+    coverAlt: "[COMPLETAR]",
+    behanceUrl: "",
+    contentReady: true,
+    hidden: true,
+    sections: {
+      context: { heading: "Context & problem", body: "[COMPLETAR]" },
+      process: { heading: "Process", body: "[COMPLETAR]" },
+      decisions: { heading: "Key decisions", body: "[COMPLETAR]" },
+      result: { heading: "Result", body: "[COMPLETAR]" },
+    },
+    caseStudyBlocks: [
+      {
+        type: "hero",
+        title: "Chacha",
+        subtitle: "[COMPLETAR]",
+        meta: [],
+        tags: ["[COMPLETAR]"],
+      },
+      {
+        type: "text-cards",
+        heading: "01 · Context & problem",
+        cards: [
+          { label: "Context", paragraphs: ["[COMPLETAR]"] },
+          { label: "Problem", paragraphs: ["[COMPLETAR]"] },
+        ],
+      },
+      {
+        type: "text-intro",
+        heading: "02 · Key decision",
+        paragraphs: ["[COMPLETAR]"],
+      },
+      {
+        type: "bullet-cards",
+        heading: "03 · Two users",
+        cards: [
+          {
+            label: "User 1",
+            body: "[COMPLETAR]",
+            bullets: ["[COMPLETAR] Goal", "[COMPLETAR] Main frustration"],
+          },
+          {
+            label: "User 2",
+            body: "[COMPLETAR]",
+            bullets: ["[COMPLETAR] Goal", "[COMPLETAR] Main frustration"],
+          },
+        ],
+      },
+      {
+        type: "text-intro",
+        heading: "04 · Admin panel",
+        paragraphs: ["[COMPLETAR]"],
+      },
+      {
+        type: "ai-agents",
+        heading: "05 · From design to code with AI",
+        subheading: "[COMPLETAR]",
+        aiLabel: "the AI did",
+        aiItems: ["[COMPLETAR] First thing the AI handled", "[COMPLETAR] Second thing the AI handled"],
+        humanLabel: "stayed 100% human",
+        humanItems: ["[COMPLETAR] First thing kept human", "[COMPLETAR] Second thing kept human"],
+        note: "[COMPLETAR]",
+      },
+      {
+        type: "bullet-cards",
+        heading: "06 · Stack",
+        cards: [
+          {
+            label: "Stack",
+            bullets: ["[COMPLETAR] Frontend", "[COMPLETAR] Backend / data", "[COMPLETAR] Hosting"],
+          },
+        ],
+      },
+      {
+        type: "text-intro",
+        heading: "07 · Next steps",
+        paragraphs: ["[COMPLETAR]"],
+      },
+      {
+        type: "links",
+        heading: "08 · Links",
+        links: [
+          { label: "[COMPLETAR] Repository" },
+          { label: "[COMPLETAR] Live demo" },
+          { label: "[COMPLETAR] Design file" },
+        ],
+      },
+    ],
+  },
   {
     slug: "stride",
     title: "Stride",
@@ -668,8 +783,39 @@ export const projects: Project[] = [
         subflowSub: "sub-flow",
       },
       {
+        type: "concept-explorations",
+        heading: "05 · Concept explorations",
+        subheading:
+          "[EXAMPLE] Three directions were explored for the main flow before committing to low-fidelity wireframes. Replace this text with the real rationale, and the images below with the actual concept sketches.",
+        images: [
+          { placeholder: "Concept A — sketch or mockup" },
+          { placeholder: "Concept B — sketch or mockup" },
+          { placeholder: "Concept C — sketch or mockup" },
+        ],
+        table: {
+          columns: ["Idea", "Advantage", "Risk"],
+          rows: [
+            [
+              "[EXAMPLE] Direction A — a single \"Today\" screen",
+              "[EXAMPLE] Shortest path to the first workout",
+              "[EXAMPLE] Less room for progress details",
+            ],
+            [
+              "[EXAMPLE] Direction B — plan and workout as separate tabs",
+              "[EXAMPLE] Familiar structure, like other running apps",
+              "[EXAMPLE] Splits the plan from the act of running",
+            ],
+            [
+              "[EXAMPLE] Direction C — guided, step-by-step daily session",
+              "[EXAMPLE] Very low cognitive load for a beginner",
+              "[EXAMPLE] Feels restrictive after the first few weeks",
+            ],
+          ],
+        },
+      },
+      {
         type: "wireframe-filmstrip",
-        heading: "05 · Low-fidelity wireframes",
+        heading: "06 · Low-fidelity wireframes",
         subheading:
           "21 screens were transcribed in grayscale, with no rounded corners and no design components — a deliberately simple step, focused on validating content, layout, and flow before investing in visual polish.",
         cardWidth: 252, // 210 * 1.2
@@ -683,7 +829,7 @@ export const projects: Project[] = [
       },
       {
         type: "design-system",
-        heading: "06 · Design system",
+        heading: "07 · Design system",
         subheading:
           "A complete design system built in Figma, verified against WCAG AA. Plus Jakarta Sans as the primary typeface and JetBrains Mono for numeric values — used only inside this panel, not across the rest of the site. Dark mode, with lime green as the brand accent.",
         stats: [
@@ -725,7 +871,7 @@ export const projects: Project[] = [
       },
       {
         type: "wireframe-filmstrip",
-        heading: "07 · High-fidelity wireframes",
+        heading: "08 · High-fidelity wireframes",
         subheading:
           "The MVP's 21 screens were rebuilt using real instances of the design system's components (not loose elements that only imitate their look), replacing grayscale with the definitive color, typography, and spacing tokens. Flow: Onboarding → Today → Active workout → Progress → Profile.",
         cardWidth: 184, // narrower than the default 210 so 7 screens split 4 + 3, not 3 + 3 + 1
@@ -741,8 +887,31 @@ export const projects: Project[] = [
         ],
       },
       {
+        type: "before-after-pairs",
+        heading: "09 · From low-fi to hi-fi",
+        subheading:
+          "[EXAMPLE] How three key screens evolved from grayscale wireframes to the final high-fidelity design. Replace this text and the captions below with the real comparisons.",
+        pairs: [
+          {
+            before: { src: "/projects/stride/wireframes-lofi/a2-meta.jpg", alt: "Low-fidelity wireframe: onboarding goal selection screen" },
+            after: { src: "/projects/stride/wireframes-hifi/a2-meta.png", alt: "High-fidelity screen: onboarding goal selection" },
+            caption: "Goal — [EXAMPLE] one line on what changed on this screen, and why.",
+          },
+          {
+            before: { src: "/projects/stride/wireframes-lofi/a7-cuenta.jpg", alt: "Low-fidelity wireframe: onboarding account creation screen" },
+            after: { src: "/projects/stride/wireframes-hifi/a7-cuenta.png", alt: "High-fidelity screen: onboarding account creation" },
+            caption: "Account — [EXAMPLE] one line on what changed on this screen, and why.",
+          },
+          {
+            before: { src: "/projects/stride/wireframes-lofi/b1-hoy.jpg", alt: "Low-fidelity wireframe: Today screen with today's workout" },
+            after: { src: "/projects/stride/wireframes-hifi/b1-hoy.png", alt: "High-fidelity screen: Today, with today's workout" },
+            caption: "Today — [EXAMPLE] one line on what changed on this screen, and why.",
+          },
+        ],
+      },
+      {
         type: "development",
-        heading: "08 · Development",
+        heading: "10 · Development",
         subheading:
           "The prototype was built in React Native + Expo, with TypeScript and NativeWind as the styling layer, pulling in the brand typeface via Google Fonts. The project was scaffolded from scratch, implementing the full design system (tokens, components, and logo) directly in code.",
         body: "The result is a real functional prototype, not just navigable screens: it generates the training plan from the onboarding answers and persists the user's data.",
@@ -760,7 +929,7 @@ export const projects: Project[] = [
       },
       {
         type: "ai-agents",
-        heading: "09 · Use of AI agents",
+        heading: "11 · Use of AI agents",
         subheading:
           "Much of this project's execution work was done with AI agents (mainly Claude Code, in some cases with write access to the Figma file).",
         aiLabel: "the AI did",
@@ -781,7 +950,7 @@ export const projects: Project[] = [
       },
       {
         type: "next-steps",
-        heading: "10 · Next steps",
+        heading: "12 · Next steps",
         subheading: "This process hasn't included testing with real users yet. The next steps are:",
         phases: [
           { title: "Test", items: ["Test the full flow with real beginners."] },

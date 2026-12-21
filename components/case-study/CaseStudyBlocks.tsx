@@ -34,6 +34,9 @@ import { JourneyMapSection } from "@/components/case-study/JourneyMapSection";
 import { QuoteCardsSection } from "@/components/case-study/QuoteCardsSection";
 import { HmwSection } from "@/components/case-study/HmwSection";
 import { SolutionCompareSection } from "@/components/case-study/SolutionCompareSection";
+import { ConceptExplorationsSection } from "@/components/case-study/ConceptExplorationsSection";
+import { BeforeAfterPairsSection } from "@/components/case-study/BeforeAfterPairsSection";
+import { LinksSection } from "@/components/case-study/LinksSection";
 
 export function CaseStudyBlocks({
   blocks,
@@ -129,6 +132,16 @@ export function CaseStudyBlocks({
           return (
             <Reveal key={i} once={false} className={sectionClass}>
               <ClosingSection heading={block.heading} subheading={block.subheading} images={block.images} />
+            </Reveal>
+          );
+        }
+
+        // Last block of a page that ends on its outbound links — carries
+        // Footer itself, same full-viewport pattern as next-steps/closing.
+        if (block.type === "links") {
+          return (
+            <Reveal key={i} once={false} className={sectionClass}>
+              <LinksSection heading={block.heading} subheading={block.subheading} links={block.links} />
             </Reveal>
           );
         }
@@ -464,6 +477,17 @@ export function CaseStudyBlocks({
                 questions={block.questions}
                 primaryIndex={block.primaryIndex}
               />
+            )}
+            {block.type === "concept-explorations" && (
+              <ConceptExplorationsSection
+                heading={block.heading}
+                subheading={block.subheading}
+                images={block.images}
+                table={block.table}
+              />
+            )}
+            {block.type === "before-after-pairs" && (
+              <BeforeAfterPairsSection heading={block.heading} subheading={block.subheading} pairs={block.pairs} />
             )}
             {block.type === "solution-compare" && (
               <SolutionCompareSection

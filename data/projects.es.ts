@@ -6,6 +6,100 @@ import type { Project } from "./projects";
 // (product/company names, tool names) are left as-is.
 export const projects: Project[] = [
   {
+    slug: "chacha",
+    title: "Chacha",
+    tagline: "[COMPLETAR]",
+    tags: ["[COMPLETAR]"],
+    coverImage: null,
+    coverAlt: "[COMPLETAR]",
+    behanceUrl: "",
+    contentReady: true,
+    hidden: true,
+    sections: {
+      context: { heading: "Contexto y problema", body: "[COMPLETAR]" },
+      process: { heading: "Proceso", body: "[COMPLETAR]" },
+      decisions: { heading: "Decisiones clave", body: "[COMPLETAR]" },
+      result: { heading: "Resultado", body: "[COMPLETAR]" },
+    },
+    caseStudyBlocks: [
+      {
+        type: "hero",
+        title: "Chacha",
+        subtitle: "[COMPLETAR]",
+        meta: [],
+        tags: ["[COMPLETAR]"],
+      },
+      {
+        type: "text-cards",
+        heading: "01 · Contexto y problema",
+        cards: [
+          { label: "Contexto", paragraphs: ["[COMPLETAR]"] },
+          { label: "Problema", paragraphs: ["[COMPLETAR]"] },
+        ],
+      },
+      {
+        type: "text-intro",
+        heading: "02 · Decisión clave",
+        paragraphs: ["[COMPLETAR]"],
+      },
+      {
+        type: "bullet-cards",
+        heading: "03 · Dos usuarios",
+        cards: [
+          {
+            label: "Usuario 1",
+            body: "[COMPLETAR]",
+            bullets: ["[COMPLETAR] Objetivo", "[COMPLETAR] Principal frustración"],
+          },
+          {
+            label: "Usuario 2",
+            body: "[COMPLETAR]",
+            bullets: ["[COMPLETAR] Objetivo", "[COMPLETAR] Principal frustración"],
+          },
+        ],
+      },
+      {
+        type: "text-intro",
+        heading: "04 · Panel de administración",
+        paragraphs: ["[COMPLETAR]"],
+      },
+      {
+        type: "ai-agents",
+        heading: "05 · Del diseño al código con IA",
+        subheading: "[COMPLETAR]",
+        aiLabel: "hizo la IA",
+        aiItems: ["[COMPLETAR] Primera tarea que resolvió la IA", "[COMPLETAR] Segunda tarea que resolvió la IA"],
+        humanLabel: "quedó 100% humano",
+        humanItems: ["[COMPLETAR] Primera tarea que quedó humana", "[COMPLETAR] Segunda tarea que quedó humana"],
+        note: "[COMPLETAR]",
+      },
+      {
+        type: "bullet-cards",
+        heading: "06 · Stack",
+        cards: [
+          {
+            label: "Stack",
+            bullets: ["[COMPLETAR] Frontend", "[COMPLETAR] Backend / datos", "[COMPLETAR] Hosting"],
+          },
+        ],
+      },
+      {
+        type: "text-intro",
+        heading: "07 · Próximos pasos",
+        paragraphs: ["[COMPLETAR]"],
+      },
+      {
+        type: "links",
+        heading: "08 · Links",
+        links: [
+          { label: "[COMPLETAR] Repositorio" },
+          { label: "[COMPLETAR] Demo en vivo" },
+          { label: "[COMPLETAR] Archivo de diseño" },
+        ],
+      },
+    ],
+  },
+  {
     slug: "stride",
     title: "Stride",
     tagline: "Una app de entrenamiento que acompaña a corredores principiantes desde su primer trote.",
@@ -155,8 +249,39 @@ export const projects: Project[] = [
         subflowSub: "activo · sub-flujo",
       },
       {
+        type: "concept-explorations",
+        heading: "05 · Exploración de conceptos",
+        subheading:
+          "[EJEMPLO] Se exploraron tres direcciones para el flujo principal antes de comprometerse con los wireframes de baja fidelidad. Reemplazar este texto por el razonamiento real, y las imágenes por los bocetos de concepto reales.",
+        images: [
+          { placeholder: "Concepto A — boceto o mockup" },
+          { placeholder: "Concepto B — boceto o mockup" },
+          { placeholder: "Concepto C — boceto o mockup" },
+        ],
+        table: {
+          columns: ["Idea", "Ventaja", "Riesgo"],
+          rows: [
+            [
+              "[EJEMPLO] Dirección A — una única pantalla \"Hoy\"",
+              "[EJEMPLO] El camino más corto hacia el primer entrenamiento",
+              "[EJEMPLO] Menos lugar para el detalle del progreso",
+            ],
+            [
+              "[EJEMPLO] Dirección B — plan y entrenamiento en pestañas separadas",
+              "[EJEMPLO] Estructura familiar, como otras apps de running",
+              "[EJEMPLO] Separa el plan de la acción de salir a correr",
+            ],
+            [
+              "[EJEMPLO] Dirección C — sesión diaria guiada, paso a paso",
+              "[EJEMPLO] Carga cognitiva muy baja para un principiante",
+              "[EJEMPLO] Se siente restrictiva pasadas las primeras semanas",
+            ],
+          ],
+        },
+      },
+      {
         type: "wireframe-filmstrip",
-        heading: "05 · Wireframes de baja fidelidad",
+        heading: "06 · Wireframes de baja fidelidad",
         subheading:
           "Se transcribieron 21 pantallas en escala de grises, sin bordes redondeados y sin componentes de diseño — un paso deliberadamente simple, enfocado en validar contenido, layout y flujo antes de invertir en estética visual.",
         cardWidth: 252, // 210 * 1.2
@@ -170,7 +295,7 @@ export const projects: Project[] = [
       },
       {
         type: "design-system",
-        heading: "06 · Sistema de diseño",
+        heading: "07 · Sistema de diseño",
         subheading:
           "Sistema completo construido en Figma, verificado contra WCAG AA. Plus Jakarta Sans como tipografía principal y JetBrains Mono para valores numéricos — usadas solo dentro de este panel, no en el resto del sitio. Modo oscuro, con verde lima como acento de marca.",
         stats: [
@@ -212,7 +337,7 @@ export const projects: Project[] = [
       },
       {
         type: "wireframe-filmstrip",
-        heading: "07 · Wireframes de alta fidelidad",
+        heading: "08 · Wireframes de alta fidelidad",
         subheading:
           "Las 21 pantallas del MVP se reconstruyeron usando instancias reales de los componentes del sistema de diseño (no elementos sueltos que solo imitan su apariencia), reemplazando la escala de grises por los tokens de color, tipografía y espaciado definitivos. Flujo: Onboarding → Hoy → Entrenamiento activo → Progreso → Perfil.",
         cardWidth: 184, // más angosto que el default (210) para que 7 pantallas queden 4 + 3, no 3 + 3 + 1
@@ -228,8 +353,31 @@ export const projects: Project[] = [
         ],
       },
       {
+        type: "before-after-pairs",
+        heading: "09 · De baja a alta fidelidad",
+        subheading:
+          "[EJEMPLO] Cómo evolucionaron tres pantallas clave desde los wireframes en escala de grises hasta el diseño final de alta fidelidad. Reemplazar este texto y los epígrafes por las comparaciones reales.",
+        pairs: [
+          {
+            before: { src: "/projects/stride/wireframes-lofi/a2-meta.jpg", alt: "Wireframe de baja fidelidad: pantalla de selección de meta del onboarding" },
+            after: { src: "/projects/stride/wireframes-hifi/a2-meta.png", alt: "Pantalla de alta fidelidad: selección de meta del onboarding" },
+            caption: "Meta — [EJEMPLO] una línea sobre qué cambió en esta pantalla y por qué.",
+          },
+          {
+            before: { src: "/projects/stride/wireframes-lofi/a7-cuenta.jpg", alt: "Wireframe de baja fidelidad: pantalla de creación de cuenta del onboarding" },
+            after: { src: "/projects/stride/wireframes-hifi/a7-cuenta.png", alt: "Pantalla de alta fidelidad: creación de cuenta del onboarding" },
+            caption: "Cuenta — [EJEMPLO] una línea sobre qué cambió en esta pantalla y por qué.",
+          },
+          {
+            before: { src: "/projects/stride/wireframes-lofi/b1-hoy.jpg", alt: "Wireframe de baja fidelidad: pantalla Hoy con el entrenamiento del día" },
+            after: { src: "/projects/stride/wireframes-hifi/b1-hoy.png", alt: "Pantalla de alta fidelidad: Hoy, con el entrenamiento del día" },
+            caption: "Hoy — [EJEMPLO] una línea sobre qué cambió en esta pantalla y por qué.",
+          },
+        ],
+      },
+      {
         type: "development",
-        heading: "08 · Desarrollo",
+        heading: "10 · Desarrollo",
         subheading:
           "El prototipo se construyó en React Native + Expo, con TypeScript y NativeWind como capa de estilos, incorporando la tipografía de marca vía Google Fonts. El proyecto se scaffoldeó desde cero implementando el sistema de diseño completo (tokens, componentes y logo) directamente en código.",
         body: "El resultado es un prototipo funcional real, no solo pantallas navegables: genera el plan de entrenamiento a partir de las respuestas del onboarding y persiste los datos del usuario.",
@@ -247,7 +395,7 @@ export const projects: Project[] = [
       },
       {
         type: "ai-agents",
-        heading: "09 · Uso de agentes de IA",
+        heading: "11 · Uso de agentes de IA",
         subheading:
           "Buena parte del trabajo de ejecución de este proyecto se hizo con agentes de IA (principalmente Claude Code, en algunos casos con acceso de escritura al archivo de Figma).",
         aiLabel: "hizo la IA",
@@ -268,7 +416,7 @@ export const projects: Project[] = [
       },
       {
         type: "next-steps",
-        heading: "10 · Próximos pasos",
+        heading: "12 · Próximos pasos",
         subheading: "Este proceso no incluyó todavía testing con usuarios reales. Los pasos siguientes son:",
         phases: [
           { title: "Testear", items: ["Testear el flujo completo con principiantes reales."] },
