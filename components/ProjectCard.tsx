@@ -8,7 +8,7 @@ export function ProjectCard({ project }: { project: Project }) {
   const disabled = project.disabled ?? false;
 
   const sharedClassName =
-    "group relative flex w-full flex-col overflow-hidden rounded-card border border-border border-t-[var(--color-border-top-highlight)] bg-surface shadow-card backdrop-blur-card sm:min-h-[190px] sm:flex-row";
+    "group relative flex h-full w-full flex-col overflow-hidden rounded-card border border-border border-t-[var(--color-border-top-highlight)] bg-surface shadow-card backdrop-blur-card sm:min-h-[190px] sm:flex-row";
 
   const content = (
     <>

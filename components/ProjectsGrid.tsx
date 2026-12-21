@@ -19,18 +19,19 @@ export function ProjectsGrid() {
       <div className="mt-title-to-content flex flex-1 flex-col justify-center">
         {/* ProjectCard itself switches from a stacked (image on top) to a
             side-by-side row layout at `sm` (640px) — fine as long as the
-            card has a full container's worth of width to do that in. Once
-            this grid also splits into two columns at the same breakpoint,
-            each card is squeezed to ~half the container, and the row
-            layout's text column collapses to a sliver (~30px at a 768px
-            tablet width) well before there's room for it. Splitting the
-            grid later, at `xl` (1280px), keeps cards full-width (and the
-            row layout comfortable) through the whole tablet and small
-            laptop range — at `lg` (1024px) each card was only ~394px wide,
-            leaving a ~126px text column once the 220px cover is taken out. */}
-        <div className="grid gap-8 xl:grid-cols-2">
+            card has a full container's worth of width to do that in. Two
+            cards per row only on large screens (1700px+): there each card
+            is ~660px+ wide, so its text column is wide enough to sit within
+            the cover's own height and the cover fits its card exactly. At
+            the in-between widths (tablet / laptop) the cards go one under
+            the other instead — at ~500px each (two columns on a 1280px
+            screen) the text column was squeezed, the card grew taller than
+            its cover and the cover stopped fitting. Cards in the same row
+            share one height (h-full down to the card) and, being equal
+            grid tracks, one width. */}
+        <div className="grid gap-8 min-[1700px]:grid-cols-2">
           {projects.map((project, i) => (
-            <Reveal key={project.slug} delay={i * 0.05}>
+            <Reveal key={project.slug} delay={i * 0.05} className="h-full">
               <ProjectCard project={project} />
             </Reveal>
           ))}
