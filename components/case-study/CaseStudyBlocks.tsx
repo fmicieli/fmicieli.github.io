@@ -20,6 +20,7 @@ import { ResearchSection } from "@/components/case-study/ResearchSection";
 import { BenchmarkingDimensionsSection } from "@/components/case-study/BenchmarkingDimensionsSection";
 import { ArchitectureSitemapSection } from "@/components/case-study/ArchitectureSitemapSection";
 import { WireframeFilmstripSection } from "@/components/case-study/WireframeFilmstripSection";
+import { BrowserMockupSection } from "@/components/case-study/BrowserMockupSection";
 import { DesignSystemSection } from "@/components/case-study/DesignSystemSection";
 import { DevelopmentSection } from "@/components/case-study/DevelopmentSection";
 import { AiAgentsSection } from "@/components/case-study/AiAgentsSection";
@@ -343,6 +344,14 @@ export function CaseStudyBlocks({
                 subflowLabel={block.subflowLabel}
                 subflowSub={block.subflowSub}
                 discrepancyNote={block.discrepancyNote}
+              />
+            )}
+            {block.type === "browser-mockups" && (
+              <BrowserMockupSection
+                heading={block.heading}
+                subheading={block.subheading}
+                url={block.url}
+                screens={block.screens}
               />
             )}
             {block.type === "wireframe-filmstrip" && (

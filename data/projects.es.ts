@@ -73,15 +73,14 @@ export const projects: Project[] = [
         ],
       },
       {
-        type: "wireframe-filmstrip",
+        type: "browser-mockups",
         heading: "04 · Panel de administración",
         subheading: "El admin vive en /admin, en el mismo sitio que la tienda, y solo puede entrar la cuenta de Google del negocio: no hay contraseñas propias que construir ni mantener. Tiene dos pestañas, Pedidos y Productos, y funciona desde el celular. Cada pedido llega como pendiente y reserva su stock por 24 horas. La dueña lo confirma o lo cancela, con la opción de deshacer, y puede abrir un chat de WhatsApp con quien compró desde el pedido. Los productos se cargan con fotos, variantes y stock; las fotos se achican en el navegador y se guardan en el Drive del negocio, y todos los datos viven en la planilla de Google del propio negocio.",
-        cardWidth: 170,
+        url: "chacha-tienda.../admin",
         screens: [
-          { caption: "Acceso", image: { src: "/projects/chacha/admin-01-acceso.jpg", alt: "Pantalla de ingreso al admin con el botón Acceder con Google" } },
-          { caption: "Pedidos, con pestañas por estado: pendientes, confirmadas, canceladas y vencidas", image: { src: "/projects/chacha/admin-02.jpg", alt: "Panel de administración: la lista de pedidos, con pestañas de pendientes, confirmadas, canceladas y vencidas" } },
-          { caption: "Productos, con stock, visibilidad en la tienda y acceso rápido para descontar ventas del local o de Instagram", image: { src: "/projects/chacha/admin-03.jpg", alt: "Panel de administración: la lista de productos con stock, visibilidad en la tienda y acceso rápido al stock" } },
-          { caption: "Nuevo producto, con una vista previa de cómo se ve en la tienda mientras se carga", image: { src: "/projects/chacha/admin-04.jpg", alt: "Panel de administración: el formulario de nuevo producto con una vista previa de la ficha en la tienda" } },
+          { caption: "Pedidos, organizados por estado (datos de ejemplo)", image: { src: "/projects/chacha/admin-02.jpg", alt: "Panel de administración: la lista de pedidos con pedidos de ejemplo, con pestañas por estado" } },
+          { caption: "Productos, con stock y visibilidad", image: { src: "/projects/chacha/admin-03.jpg", alt: "Panel de administración: la lista de productos con stock y visibilidad en la tienda" } },
+          { caption: "Carga de producto con vista previa en la tienda", image: { src: "/projects/chacha/admin-04.jpg", alt: "Panel de administración: el formulario de nuevo producto con una vista previa de la ficha en la tienda" } },
         ],
       },
       {

@@ -25,6 +25,8 @@ export type GuideStep = {
 export type ImpactCard = { title: string; problem: string; solution: string; impact: string };
 export type NextPhase = { title: string; items: string[] };
 export type CaseStudyImage = { src: string; alt: string };
+/** A desktop screenshot shown whole inside a browser-window frame (BrowserMockupSection). */
+export type BrowserScreen = { caption: string; image: CaseStudyImage };
 export type LabeledImage = CaseStudyImage & { label: string };
 
 /** Generic columns+rows table, reused across every Tribu Music spec table
@@ -290,6 +292,14 @@ export type CaseStudyBlock =
       subflowLabel: string;
       subflowSub: string;
       discrepancyNote?: string;
+    }
+  | {
+      type: "browser-mockups";
+      heading: string;
+      subheading: string;
+      /** Text in the window's address pill, e.g. "chacha-tienda.../admin". */
+      url: string;
+      screens: BrowserScreen[];
     }
   | {
       type: "wireframe-filmstrip";
@@ -607,15 +617,14 @@ export const projects: Project[] = [
         ],
       },
       {
-        type: "wireframe-filmstrip",
+        type: "browser-mockups",
         heading: "04 · Admin panel",
         subheading: "The admin lives at /admin, on the same site as the store, and only the business's Google account can sign in: there are no passwords to build or maintain. It has two tabs, Orders and Products, and it works from a phone. Each order arrives as pending and reserves its stock for 24 hours. The owner confirms or cancels it, with an undo, and can open a WhatsApp chat with the buyer from the order. Products are loaded with photos, variants and stock; the photos are resized in the browser and saved in the business's Drive, and all the data lives in the business's own Google Sheet.",
-        cardWidth: 170,
+        url: "chacha-tienda.../admin",
         screens: [
-          { caption: "Sign in", image: { src: "/projects/chacha/admin-01-acceso.jpg", alt: "Admin sign-in screen with the Sign in with Google button" } },
-          { caption: "Orders, with tabs by status: pending, confirmed, canceled and expired", image: { src: "/projects/chacha/admin-02.jpg", alt: "Admin panel: the orders list, with tabs for pending, confirmed, canceled and expired orders" } },
-          { caption: "Products, with stock, store visibility and a quick way to deduct sales made in person or on Instagram", image: { src: "/projects/chacha/admin-03.jpg", alt: "Admin panel: the product list with stock, store visibility and a stock shortcut" } },
-          { caption: "New product, with a live preview of how it will look in the store", image: { src: "/projects/chacha/admin-04.jpg", alt: "Admin panel: the new product form with a preview of the store listing" } },
+          { caption: "Orders, sorted by status (sample data)", image: { src: "/projects/chacha/admin-02.jpg", alt: "Admin panel: the orders list with sample orders, with tabs by status" } },
+          { caption: "Products, with stock and visibility", image: { src: "/projects/chacha/admin-03.jpg", alt: "Admin panel: the product list with stock and store visibility" } },
+          { caption: "Product upload with a live store preview", image: { src: "/projects/chacha/admin-04.jpg", alt: "Admin panel: the new product form with a live preview of the store listing" } },
         ],
       },
       {
