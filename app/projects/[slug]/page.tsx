@@ -5,8 +5,10 @@ import { Header } from "@/components/Header";
 import { ScrollMain } from "@/components/case-study/ScrollMain";
 import { CaseStudyPageContent } from "@/components/case-study/CaseStudyPageContent";
 
+// Projects flagged `hidden` (unfinished case studies) get no page at all, so
+// nothing placeholder-shaped is reachable by URL. Their data stays intact.
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return projects.filter((project) => !project.hidden).map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({

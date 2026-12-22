@@ -223,7 +223,7 @@ export const projects: Project[] = [
           { name: "Adidas Running", logo: "/projects/stride/logos/adidas-running.webp" },
           { name: "Zombies Run", logo: "/projects/stride/logos/zombies-run.png" },
         ],
-        chartTitle: "TIEMPO HASTA ALGO ACCIONABLE (auto-testing grabado)",
+        chartTitle: "TIEMPO HASTA EL PRIMER PASO ACCIONABLE (auto-testing grabado)",
         chartBars: [
           { label: "Adidas Running", caption: "56s", percent: 43, category: "noplan" },
           { label: "Zombies Run", caption: "94s", percent: 72, category: "workout" },
