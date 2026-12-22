@@ -866,39 +866,8 @@ export const projects: Project[] = [
         subflowSub: "sub-flow",
       },
       {
-        type: "concept-explorations",
-        heading: "05 · Concept explorations",
-        subheading:
-          "[EXAMPLE] Three directions were explored for the main flow before committing to low-fidelity wireframes. Replace this text with the real rationale, and the images below with the actual concept sketches.",
-        images: [
-          { placeholder: "Concept A — sketch or mockup" },
-          { placeholder: "Concept B — sketch or mockup" },
-          { placeholder: "Concept C — sketch or mockup" },
-        ],
-        table: {
-          columns: ["Idea", "Advantage", "Risk"],
-          rows: [
-            [
-              "[EXAMPLE] Direction A — a single \"Today\" screen",
-              "[EXAMPLE] Shortest path to the first workout",
-              "[EXAMPLE] Less room for progress details",
-            ],
-            [
-              "[EXAMPLE] Direction B — plan and workout as separate tabs",
-              "[EXAMPLE] Familiar structure, like other running apps",
-              "[EXAMPLE] Splits the plan from the act of running",
-            ],
-            [
-              "[EXAMPLE] Direction C — guided, step-by-step daily session",
-              "[EXAMPLE] Very low cognitive load for a beginner",
-              "[EXAMPLE] Feels restrictive after the first few weeks",
-            ],
-          ],
-        },
-      },
-      {
         type: "wireframe-filmstrip",
-        heading: "06 · Low-fidelity wireframes",
+        heading: "05 · Low-fidelity wireframes",
         subheading:
           "21 screens were transcribed in grayscale, with no rounded corners and no design components — a deliberately simple step, focused on validating content, layout, and flow before investing in visual polish.",
         cardWidth: 252, // 210 * 1.2
@@ -912,7 +881,7 @@ export const projects: Project[] = [
       },
       {
         type: "design-system",
-        heading: "07 · Design system",
+        heading: "06 · Design system",
         subheading:
           "A complete design system built in Figma, verified against WCAG AA. Plus Jakarta Sans as the primary typeface and JetBrains Mono for numeric values — used only inside this panel, not across the rest of the site. Dark mode, with lime green as the brand accent.",
         stats: [
@@ -954,9 +923,9 @@ export const projects: Project[] = [
       },
       {
         type: "wireframe-filmstrip",
-        heading: "08 · High-fidelity wireframes",
+        heading: "07 · High-fidelity wireframes",
         subheading:
-          "The MVP's 21 screens were rebuilt using real instances of the design system's components (not loose elements that only imitate their look), replacing grayscale with the definitive color, typography, and spacing tokens. Flow: Onboarding → Today → Active workout → Progress → Profile.",
+          "The MVP's 21 screens were rebuilt using real instances of the design system's components (not loose elements that only imitate their look), replacing grayscale with the definitive color, typography, and spacing tokens. Flow: Onboarding → Today → Active workout → Progress → Achievements → Profile.",
         cardWidth: 184, // narrower than the default 210 so 7 screens split 4 + 3, not 3 + 3 + 1
         cardFill: true, // both rows share the same column width; the full first row fills 100%
         screens: [
@@ -971,7 +940,7 @@ export const projects: Project[] = [
       },
       {
         type: "before-after-pairs",
-        heading: "09 · From low-fi to hi-fi",
+        heading: "08 · From low-fi to hi-fi",
         subheading:
           "How three key screens changed from the grayscale wireframes to the final design, and the reasoning behind each change.",
         pairs: [
@@ -994,7 +963,7 @@ export const projects: Project[] = [
       },
       {
         type: "development",
-        heading: "10 · Development",
+        heading: "09 · Development",
         subheading:
           "The prototype was built in React Native + Expo, with TypeScript and NativeWind as the styling layer, pulling in the brand typeface via Google Fonts. The project was scaffolded from scratch, implementing the full design system (tokens, components, and logo) directly in code.",
         body: "The result is a real functional prototype, not just navigable screens: it generates the training plan from the onboarding answers and persists the user's data.",
@@ -1012,7 +981,7 @@ export const projects: Project[] = [
       },
       {
         type: "ai-agents",
-        heading: "11 · Use of AI agents",
+        heading: "10 · Use of AI agents",
         subheading:
           "Much of this project's execution work was done with AI agents (mainly Claude Code, in some cases with write access to the Figma file).",
         aiLabel: "the AI did",
@@ -1033,7 +1002,7 @@ export const projects: Project[] = [
       },
       {
         type: "next-steps",
-        heading: "12 · Next steps",
+        heading: "11 · Next steps",
         subheading: "This process hasn't included testing with real users yet. The next steps are:",
         phases: [
           { title: "Test", items: ["Test the full flow with real beginners."] },

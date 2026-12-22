@@ -30,7 +30,7 @@ export function LinksSection({
               <>
                 <p className="font-display text-card-title font-bold text-text-primary">{link.label}</p>
                 {link.description && (
-                  <p className="mt-1.5 text-body leading-relaxed text-text-secondary">{link.description}</p>
+                  <p className="mt-3 text-body leading-relaxed text-text-secondary">{link.description}</p>
                 )}
               </>
             );
